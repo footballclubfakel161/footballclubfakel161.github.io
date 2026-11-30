@@ -6,7 +6,18 @@
     <title>ЛФК «Факел» | Команда</title>
     <link rel="icon" type="image/png" href="img/logo.png?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
+    <style>
+        .player-card-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s;
+        }
+        .player-card-link:hover {
+            transform: translateY(-3px);
+        }
+    </style>
 </head>
 <body>
 
@@ -20,8 +31,23 @@
                 <span>ЛФК <em>«ФАКЕЛ»</em></span>
             </a>
         </div>
-        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙 Тёмная</button>
+        <div class="nav-right">
+            <button class="search-btn" onclick="openSearch()" title="Поиск по сайту" aria-label="Поиск">🔍</button>
+            <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙 Тёмная</button>
+        </div>
     </nav>
+
+    <div class="search-modal" id="search-modal" onclick="if(event.target === this) closeSearch()">
+        <div class="search-box">
+            <div class="search-header">
+                <input type="text" id="site-search-input" placeholder="Поиск: игрок, соперник, раздел..." oninput="runSearch(this.value)" autocomplete="off">
+                <button class="search-close" onclick="closeSearch()">×</button>
+            </div>
+            <div class="search-results" id="search-results">
+                <p class="search-hint">Начните вводить фамилию игрока, команду или название раздела...</p>
+            </div>
+        </div>
+    </div>
 
     <div class="sidebar-overlay" id="overlay" onclick="toggleMenu()"></div>
     <aside class="sidebar" id="sidebar">
@@ -52,9 +78,12 @@
         <p style="text-align: center; color: var(--brand-blue); font-weight: bold; font-size: 20px;">Загрузка состава...</p>
     </div>
 
+    <button id="scroll-top-btn" class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Наверх">↑</button>
+
     <footer>
         <span>ВРЕМЯ ЗАЖЕЧЬ ФАКЕЛ!</span>
         <p>© 2026, ЛФК «Факел» | Ростов-на-Дону</p>
+        <p class="footer-phone"><a href="tel:89281281604">89281281604</a></p>
     </footer>
 
     <script>
@@ -76,21 +105,51 @@
             document.body.style.overflow = document.body.style.overflow === 'hidden' ? 'auto' : 'hidden';
         }
 
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scroll-top-btn');
+            if (window.scrollY > 300) btn.classList.add('visible');
+            else btn.classList.remove('visible');
+        });
+
         const playersList = [
-            { name: "Лазарев Андрей", number: "1", category: "Вратари", image: "img/andrey.jpg", is_captain: false, birthdate: "05.04.2005", physique: "180 см / 85 кг", foot: "Правая", debut: "Март 2025", stats: "1 сухой матч" },
-            { name: "Гончаренко Артём", number: "2", category: "Защитники", image: "img/artem.jpg", is_captain: false, birthdate: "19.02.2005", physique: "182 см / 73 кг", foot: "Правая", debut: "С основания клуба", stats: "12 голов, 3 голевые передачи" },
-            { name: "Пилипенко Василий", number: "3", category: "Защитники", image: "img/vasya.jpg", is_captain: false, birthdate: "22.08.2006", physique: "175 см / 73 кг", foot: "Левая", debut: "С основания клуба", stats: "2 гола, 5 голевых передач" },
-            { name: "Славянский Андрей", number: "8", category: "Защитники", image: "img/slavyansky.jpg", is_captain: false, birthdate: "13.05.2005", physique: "175 см / 69 кг", foot: "Правая", debut: "С первого матча Факела", stats: "4 гола, 5 голевых передач" },
-            { name: "Микрюков Никита", number: "12", category: "Защитники", image: "img/mikryukov.jpg", is_captain: false, birthdate: "12.09.2005", physique: "184 см / 81 кг", foot: "Правая", debut: "С основания клуба", stats: "3 гола, 3 голевые передачи" },
-            { name: "Гончаренко Сергей", number: "9", category: "Полузащитники", image: "img/sergey.jpg", is_captain: true, birthdate: "08.10.2006", physique: "191 см / 87 кг", foot: "Правая", debut: "С основания клуба", stats: "77 голов, 25 голевых передач" },
-            { name: "Блохин Андрей", number: "4", category: "Полузащитники", image: "img/blokhin.jpg", is_captain: false, birthdate: "13.11.2007", physique: "178 см / 72 кг", foot: "Правая", debut: "Май 2026", stats: "2 гола, 1 голевая передача" },
-            { name: "Ашихмин Антон", number: "14", category: "Полузащитники", image: "img/ashikhmin.jpg", is_captain: false, birthdate: "01.06.2006", physique: "183 см / 75 кг", foot: "Правая", debut: "С основания клуба", stats: "12 голов, 4 голевые передачи" },
-            { name: "Бугаенко Илья", number: "69", category: "Полузащитники", image: "img/bugaenko.jpg", is_captain: false, birthdate: "03.06.2008", physique: "186 см / 70 кг", foot: "Правая", debut: "Октябрь 2024", stats: "2 гола" },
-            { name: "Стёпкин Даниил", number: "70", category: "Полузащитники", image: "img/stepkin.jpg", is_captain: false, birthdate: "12.04.2006", physique: "175 см / 68 кг", foot: "Правая", debut: "Сентябрь 2026", stats: "4 гола, 3 голевые передачи" },
-            { name: "Закатин Никита", number: "20", category: "Полузащитники", image: "img/zakatin.jpg", is_captain: false, birthdate: "17.06.2004", physique: "184 см / 76 кг", foot: "Правая", debut: "Сентябрь 2026", stats: "2 гола, 6 голевых передач" },
-            { name: "Иутинский Владимир", number: "30", category: "Полузащитники", image: "img/iutinsky.jpg", is_captain: false, birthdate: "11.09.2007", physique: "183 см / 84 кг", foot: "Правая", debut: "26.04.2026", stats: "2 гола, 2 голевые передачи" },
-            { name: "Тимонин Валерий", number: "7", category: "Нападающие", image: "img/valera.jpg", is_captain: false, birthdate: "26.03.2007", physique: "183 см / 72 кг", foot: "Обе", debut: "Сентябрь 2025", stats: "23 гола, 11 голевых передач" }
+            { name: "Лазарев Андрей", number: "1", category: "Вратари", image: "img/andrey.jpg", is_captain: false, birthdate: "05.04.2005", physique: "180 см / 85 кг", foot: "Правая", debut: "Март 2025", stats: "1 сухой матч", vk: "https://vk.ru/an_lz" },
+            { name: "Гончаренко Артём", number: "2", category: "Защитники", image: "img/artem.jpg", is_captain: false, birthdate: "19.02.2005", physique: "182 см / 73 кг", foot: "Правая", debut: "С основания клуба", stats: "12 голов, 3 голевые передачи", vk: "https://vk.ru/ffffffffffffffffffffuck_rules" },
+            { name: "Пилипенко Василий", number: "3", category: "Защитники", image: "img/vasya.jpg", is_captain: false, birthdate: "22.08.2006", physique: "175 см / 73 кг", foot: "Левая", debut: "С основания клуба", stats: "2 гола, 5 голевых передач", vk: "https://vk.ru/beekepeer" },
+            { name: "Славянский Андрей", number: "8", category: "Защитники", image: "img/slavyansky.jpg", is_captain: false, birthdate: "13.05.2005", physique: "175 см / 69 кг", foot: "Правая", debut: "С первого матча Факела", stats: "4 гола, 5 голевых передач", vk: "https://vk.ru/drunya55" },
+            { name: "Микрюков Никита", number: "12", category: "Защитники", image: "img/mikryukov.jpg", is_captain: false, birthdate: "12.09.2005", physique: "184 см / 81 кг", foot: "Правая", debut: "С основания клуба", stats: "3 гола, 3 голевые передачи", vk: "https://vk.ru/akul_337" },
+            { name: "Гончаренко Сергей", number: "9", category: "Полузащитники", image: "img/sergey.jpg", is_captain: true, birthdate: "08.10.2006", physique: "191 см / 87 кг", foot: "Правая", debut: "С основания клуба", stats: "77 голов, 25 голевых передач", vk: "https://vk.ru/ms.serega_g" },
+            { name: "Блохин Андрей", number: "4", category: "Полузащитники", image: "img/blokhin.jpg", is_captain: false, birthdate: "13.11.2007", physique: "178 см / 72 кг", foot: "Правая", debut: "Май 2026", stats: "2 гола, 1 голевая передача", vk: "https://vk.ru/sqvic" },
+            { name: "Ашихмин Антон", number: "14", category: "Полузащитники", image: "img/ashikhmin.jpg", is_captain: false, birthdate: "01.06.2006", physique: "183 см / 75 кг", foot: "Правая", debut: "С основания клуба", stats: "12 голов, 4 голевые передачи", vk: "https://vk.ru/1akame1" },
+            { name: "Бугаенко Илья", number: "69", category: "Полузащитники", image: "img/bugaenko.jpg", is_captain: false, birthdate: "03.06.2008", physique: "186 см / 70 кг", foot: "Правая", debut: "Октябрь 2024", stats: "2 гола", vk: "https://vk.ru/prosto_tor" },
+            { name: "Стёпкин Даниил", number: "70", category: "Полузащитники", image: "img/stepkin.jpg", is_captain: false, birthdate: "12.04.2006", physique: "175 см / 68 кг", foot: "Правая", debut: "Сентябрь 2026", stats: "4 гола, 3 голевые передачи", vk: "https://vk.ru/dan1qqqqq" },
+            { name: "Закатин Никита", number: "20", category: "Полузащитники", image: "img/zakatin.jpg", is_captain: false, birthdate: "17.06.2004", physique: "184 см / 76 кг", foot: "Правая", debut: "Сентябрь 2026", stats: "2 гола, 6 голевых передач", vk: "https://vk.ru/n.paychok" },
+            { name: "Иутинский Владимир", number: "30", category: "Полузащитники", image: "img/iutinsky.jpg", is_captain: false, birthdate: "11.09.2007", physique: "183 см / 84 кг", foot: "Правая", debut: "26.04.2026", stats: "2 гола, 2 голевые передачи", vk: "https://vk.ru/vururuu" },
+            { name: "Тимонин Валерий", number: "7", category: "Нападающие", image: "img/valera.jpg", is_captain: false, birthdate: "26.03.2007", physique: "183 см / 72 кг", foot: "Обе", debut: "Сентябрь 2025", stats: "23 гола, 11 голевых передач", vk: "https://vk.ru/reperieblani" }
         ];
+
+        const searchIndex = [
+            { title: "Главная страница", desc: "Новости, календарь, турнирная таблица", url: "index.html" },
+            { title: "Матчи и расписание", desc: "Ближайшие игры Факела и туры чемпионата", url: "Веб 4.html" },
+            { title: "Статистика лиги", desc: "Бомбардиры, ассистенты, Гол+Пас", url: "stats.html" },
+            { title: "Состав команды", desc: "Все игроки ЛФК «Факел»", url: "Веб 2.html" },
+            { title: "О клубе и интересные факты", desc: "История клуба, рекорды", url: "about.html" },
+            { title: "Партнёрам", desc: "Сотрудничество и спонсорство", url: "Веб 5.html" },
+            ...playersList.map(p => ({ title: p.name, desc: `№${p.number} • ${p.category} • Профиль ВК`, url: p.vk, ext: true }))
+        ];
+        function openSearch() {
+            document.getElementById('search-modal').classList.add('active');
+            setTimeout(() => document.getElementById('site-search-input').focus(), 50);
+        }
+        function closeSearch() { document.getElementById('search-modal').classList.remove('active'); }
+        function runSearch(query) {
+            const box = document.getElementById('search-results');
+            const q = query.trim().toLowerCase();
+            if (!q) { box.innerHTML = '<p class="search-hint">Начните вводить фамилию игрока, команду или название раздела...</p>'; return; }
+            const found = searchIndex.filter(i => i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
+            if (!found.length) { box.innerHTML = '<p class="search-hint">Ничего не найдено</p>'; return; }
+            box.innerHTML = found.map(i => `<a href="${i.url}" ${i.ext ? 'target="_blank"' : ''} class="search-item" onclick="closeSearch()"><strong>${i.title}</strong><span>${i.desc}</span></a>`).join('');
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
 
         function renderPlayers(list) {
             const container = document.getElementById('roster-container');
@@ -106,20 +165,22 @@
                         const roleDisplay = category === "Вратари" ? "Вратарь" : category === "Защитники" ? "Защитник" : category === "Полузащитники" ? "Полузащитник" : "Нападающий";
 
                         html += `
-                        <article class="card-detail">
-                            <img src="${player.image}" onerror="this.src='img/logo.png?v=2'" alt="${player.name}">
-                            <div class="card-content">
-                                <h2 class="card-name">${player.name} ${captainBadge} <span class="number">№${player.number}</span></h2>
-                                <div class="info-grid">
-                                    <div class="info-item"><strong>Амплуа</strong> ${roleDisplay}</div>
-                                    <div class="info-item"><strong>Дата рождения</strong> ${player.birthdate}</div>
-                                    <div class="info-item"><strong>Рост/Вес</strong> ${player.physique}</div>
-                                    <div class="info-item"><strong>Рабочая нога</strong> ${player.foot}</div>
-                                    <div class="info-item"><strong>Дата дебюта</strong> ${player.debut}</div>
-                                    <div class="info-item info-full"><strong>Статистика</strong> <strong>${player.stats}</strong></div>
+                        <a href="${player.vk}" target="_blank" class="player-card-link" title="Открыть профиль ${player.name} в ВК">
+                            <article class="card-detail">
+                                <img src="${player.image}" onerror="this.src='img/logo.png?v=2'" alt="${player.name}">
+                                <div class="card-content">
+                                    <h2 class="card-name">${player.name} ${captainBadge} <span class="number">№${player.number}</span></h2>
+                                    <div class="info-grid">
+                                        <div class="info-item"><strong>Амплуа</strong> ${roleDisplay}</div>
+                                        <div class="info-item"><strong>Дата рождения</strong> ${player.birthdate}</div>
+                                        <div class="info-item"><strong>Рост/Вес</strong> ${player.physique}</div>
+                                        <div class="info-item"><strong>Рабочая нога</strong> ${player.foot}</div>
+                                        <div class="info-item"><strong>Дата дебюта</strong> ${player.debut}</div>
+                                        <div class="info-item info-full"><strong>Статистика</strong> <strong>${player.stats}</strong></div>
+                                    </div>
                                 </div>
-                            </div>
-                        </article>`;
+                            </article>
+                        </a>`;
                     });
                 }
             });
