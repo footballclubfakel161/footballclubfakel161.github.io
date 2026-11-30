@@ -6,7 +6,71 @@
     <title>ЛФК «Факел» | Матчи</title>
     <link rel="icon" type="image/png" href="img/logo.png?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
+    <style>
+        .stadium-link {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #0066ff, #ff5500);
+            color: #fff !important;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        .stadium-link:hover { transform: scale(1.06); opacity: 0.9; }
+        .tour-switcher-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            gap: 12px;
+        }
+        .tour-switcher-title {
+            font-size: 19px;
+            font-weight: 900;
+            text-align: center;
+        }
+        .tour-switcher-date {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0.7;
+        }
+        .tour-nav-btn {
+            background: rgba(0, 102, 255, 0.15);
+            border: 1px solid rgba(0, 102, 255, 0.35);
+            color: inherit;
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 16px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .tour-nav-btn:hover { background: #ff5500; color: #fff; border-color: #ff5500; }
+        .league-match-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            background: rgba(128, 128, 128, 0.06);
+            font-weight: 700;
+            gap: 10px;
+        }
+        .league-match-row.fakel-match {
+            background: linear-gradient(90deg, rgba(0, 102, 255, 0.18), rgba(255, 85, 0, 0.18));
+            border-left: 4px solid #ff5500;
+        }
+        .league-match-stadium {
+            font-size: 12px;
+            opacity: 0.75;
+            white-space: nowrap;
+        }
+    </style>
 </head>
 <body>
 
@@ -20,8 +84,23 @@
                 <span>ЛФК <em>«ФАКЕЛ»</em></span>
             </a>
         </div>
-        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙 Тёмная</button>
+        <div class="nav-right">
+            <button class="search-btn" onclick="openSearch()" title="Поиск по сайту" aria-label="Поиск">🔍</button>
+            <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙 Тёмная</button>
+        </div>
     </nav>
+
+    <div class="search-modal" id="search-modal" onclick="if(event.target === this) closeSearch()">
+        <div class="search-box">
+            <div class="search-header">
+                <input type="text" id="site-search-input" placeholder="Поиск: игрок, соперник, раздел..." oninput="runSearch(this.value)" autocomplete="off">
+                <button class="search-close" onclick="closeSearch()">×</button>
+            </div>
+            <div class="search-results" id="search-results">
+                <p class="search-hint">Начните вводить фамилию игрока, команду или название раздела...</p>
+            </div>
+        </div>
+    </div>
 
     <div class="sidebar-overlay" id="overlay" onclick="toggleMenu()"></div>
     <aside class="sidebar" id="sidebar">
@@ -68,16 +147,33 @@
         <div class="match-card" style="overflow-x: auto;">
             <table class="standings-table" id="upcoming-table">
                 <tr>
-                    <th style="text-align:left; width: 42%;">Дата</th>
-                    <th style="text-align:left;">Матч</th>
+                    <th style="text-align:left; width: 34%;">Дата</th>
+                    <th style="text-align:left; width: 42%;">Матч</th>
+                    <th style="text-align:right; width: 24%;">Стадион</th>
                 </tr>
             </table>
         </div>
+
+        <h2 class="section-title">РАСПИСАНИЕ ЧЕМПИОНАТА • EVO ВЫСШАЯ ЛИГА</h2>
+        <div class="match-card">
+            <div class="tour-switcher-header">
+                <button class="tour-nav-btn" onclick="changeTour(-1)" title="Предыдущий тур">←</button>
+                <div class="tour-switcher-title">
+                    <span id="tour-name">8-й тур</span>
+                    <span class="tour-switcher-date" id="tour-date">13 марта 2027</span>
+                </div>
+                <button class="tour-nav-btn" onclick="changeTour(1)" title="Следующий тур">→</button>
+            </div>
+            <div id="tour-matches-list"></div>
+        </div>
     </div>
+
+    <button id="scroll-top-btn" class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Наверх">↑</button>
 
     <footer>
         <span>ВРЕМЯ ЗАЖЕЧЬ ФАКЕЛ!</span>
         <p>© 2026, ЛФК «Факел» | Ростов-на-Дону</p>
+        <p class="footer-phone"><a href="tel:89281281604">89281281604</a></p>
     </footer>
 
     <script>
@@ -99,6 +195,50 @@
             document.body.style.overflow = document.body.style.overflow === 'hidden' ? 'auto' : 'hidden';
         }
 
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scroll-top-btn');
+            if (window.scrollY > 300) btn.classList.add('visible');
+            else btn.classList.remove('visible');
+        });
+
+        const searchIndex = [
+            { title: "Главная страница", desc: "Новости, календарь, турнирная таблица", url: "index.html" },
+            { title: "Матчи и расписание", desc: "Ближайшие игры Факела и туры чемпионата", url: "Веб 4.html" },
+            { title: "Статистика лиги", desc: "Бомбардиры, ассистенты, Гол+Пас", url: "stats.html" },
+            { title: "Состав команды", desc: "Все игроки ЛФК «Факел»", url: "Веб 2.html" },
+            { title: "О клубе и интересные факты", desc: "История клуба, рекорды", url: "about.html" },
+            { title: "Партнёрам", desc: "Сотрудничество и спонсорство", url: "Веб 5.html" },
+            { title: "Лазарев Андрей", desc: "Игрок • Профиль ВК", url: "https://vk.ru/an_lz", ext: true },
+            { title: "Гончаренко Артём", desc: "Игрок • Профиль ВК", url: "https://vk.ru/ffffffffffffffffffffuck_rules", ext: true },
+            { title: "Пилипенко Василий", desc: "Игрок • Профиль ВК", url: "https://vk.ru/beekepeer", ext: true },
+            { title: "Славянский Андрей", desc: "Игрок • Профиль ВК", url: "https://vk.ru/drunya55", ext: true },
+            { title: "Микрюков Никита", desc: "Игрок • Профиль ВК", url: "https://vk.ru/akul_337", ext: true },
+            { title: "Гончаренко Сергей", desc: "Игрок • Профиль ВК", url: "https://vk.ru/ms.serega_g", ext: true },
+            { title: "Блохин Андрей", desc: "Игрок • Профиль ВК", url: "https://vk.ru/sqvic", ext: true },
+            { title: "Ашихмин Антон", desc: "Игрок • Профиль ВК", url: "https://vk.ru/1akame1", ext: true },
+            { title: "Бугаенко Илья", desc: "Игрок • Профиль ВК", url: "https://vk.ru/prosto_tor", ext: true },
+            { title: "Стёпкин Даниил", desc: "Игрок • Профиль ВК", url: "https://vk.ru/dan1qqqqq", ext: true },
+            { title: "Закатин Никита", desc: "Игрок • Профиль ВК", url: "https://vk.ru/n.paychok", ext: true },
+            { title: "Иутинский Владимир", desc: "Игрок • Профиль ВК", url: "https://vk.ru/vururuu", ext: true },
+            { title: "Тимонин Валерий", desc: "Игрок • Профиль ВК", url: "https://vk.ru/reperieblani", ext: true }
+        ];
+        function openSearch() {
+            document.getElementById('search-modal').classList.add('active');
+            setTimeout(() => document.getElementById('site-search-input').focus(), 50);
+        }
+        function closeSearch() { document.getElementById('search-modal').classList.remove('active'); }
+        function runSearch(query) {
+            const box = document.getElementById('search-results');
+            const q = query.trim().toLowerCase();
+            if (!q) { box.innerHTML = '<p class="search-hint">Начните вводить фамилию игрока, команду или название раздела...</p>'; return; }
+            const found = searchIndex.filter(i => i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
+            if (!found.length) { box.innerHTML = '<p class="search-hint">Ничего не найдено</p>'; return; }
+            box.innerHTML = found.map(i => `<a href="${i.url}" ${i.ext ? 'target="_blank"' : ''} class="search-item" onclick="closeSearch()"><strong>${i.title}</strong><span>${i.desc}</span></a>`).join('');
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+
+        const VK_CLUB_URL = "https://vk.ru/footballclubfakel161";
+
         const matchData = {
             latest: {
                 match_info: "7-й тур | EVO Высшая лига | 18.10.2026",
@@ -119,12 +259,15 @@
                     { event: "59' Валерий Тимонин ⚽" }
                 ]
             },
+            // Если стадион неизвестен — оставь stadium: "" и появится красивая ссылка "Стадион" на ВК
             upcoming: [
-                { date: "13 марта 2027 (8-й тур)", title: "Факел — ФК Батайск" },
-                { date: "20 марта 2027 (9-й тур)", title: "АКД — Факел" },
-                { date: "27 марта 2027 (10-й тур)", title: "Факел — FC Soroka" },
-                { date: "03 апреля 2027 (11-й тур)", title: "ZaDrots — Факел" },
-                { date: "10 апреля 2027 (12-й тур)", title: "Факел — Виртуоз" }
+                { date: "13 марта 2027 (8-й тур)", title: "Факел — ФК Батайск", stadium: "EVO Stadium" },
+                { date: "20 марта 2027 (9-й тур)", title: "АКД — Факел", stadium: "EVO Stadium" },
+                { date: "27 марта 2027 (10-й тур)", title: "Факел — FC Soroka", stadium: "EVO Stadium" },
+                { date: "03 апреля 2027 (11-й тур)", title: "ZaDrots — Факел", stadium: "EVO Stadium" },
+                { date: "10 апреля 2027 (12-й тур)", title: "Факел — Виртуоз", stadium: "EVO Stadium" },
+                { date: "17 апреля 2027 (13-й тур)", title: "ФК Рассвет — Факел", stadium: "EVO Stadium" },
+                { date: "24 апреля 2027 (14-й тур)", title: "Факел — The Smash", stadium: "" }
             ]
         };
 
@@ -139,11 +282,100 @@
 
         const upTable = document.getElementById('upcoming-table');
         matchData.upcoming.forEach(match => {
+            const stadiumHtml = match.stadium
+                ? `<span>${match.stadium}</span>`
+                : `<a href="${VK_CLUB_URL}" target="_blank" class="stadium-link" title="Узнать место в группе ВК">Стадион</a>`;
             upTable.innerHTML += `<tr>
                 <td style="text-align: left;">${match.date}</td>
                 <td style="text-align: left; font-weight: 800; color: var(--brand-blue);">${match.title}</td>
+                <td style="text-align: right;">${stadiumHtml}</td>
             </tr>`;
         });
+
+        // Расписание всего чемпионата по турам (8–14 туры)
+        const championshipTours = [
+            {
+                tour: "8-й тур", date: "13 марта 2027",
+                matches: [
+                    { title: "ZaDrots — The Smash", stadium: "EVO Stadium" },
+                    { title: "Факел — ФК Батайск", stadium: "EVO Stadium", fakel: true },
+                    { title: "ФК Рассвет — АКД", stadium: "EVO Stadium" },
+                    { title: "Виртуоз — FC Soroka", stadium: "EVO Stadium" }
+                ]
+            },
+            {
+                tour: "9-й тур", date: "20 марта 2027",
+                matches: [
+                    { title: "The Smash — ФК Батайск", stadium: "EVO Stadium" },
+                    { title: "АКД — Факел", stadium: "EVO Stadium", fakel: true },
+                    { title: "FC Soroka — ФК Рассвет", stadium: "EVO Stadium" },
+                    { title: "ZaDrots — Виртуоз", stadium: "EVO Stadium" }
+                ]
+            },
+            {
+                tour: "10-й тур", date: "27 марта 2027",
+                matches: [
+                    { title: "Виртуоз — The Smash", stadium: "EVO Stadium" },
+                    { title: "ФК Батайск — АКД", stadium: "EVO Stadium" },
+                    { title: "Факел — FC Soroka", stadium: "EVO Stadium", fakel: true },
+                    { title: "ФК Рассвет — ZaDrots", stadium: "EVO Stadium" }
+                ]
+            },
+            {
+                tour: "11-й тур", date: "03 апреля 2027",
+                matches: [
+                    { title: "The Smash — АКД", stadium: "EVO Stadium" },
+                    { title: "FC Soroka — ФК Батайск", stadium: "EVO Stadium" },
+                    { title: "ZaDrots — Факел", stadium: "EVO Stadium", fakel: true },
+                    { title: "Виртуоз — ФК Рассвет", stadium: "EVO Stadium" }
+                ]
+            },
+            {
+                tour: "12-й тур", date: "10 апреля 2027",
+                matches: [
+                    { title: "ФК Рассвет — The Smash", stadium: "EVO Stadium" },
+                    { title: "АКД — FC Soroka", stadium: "EVO Stadium" },
+                    { title: "ФК Батайск — ZaDrots", stadium: "EVO Stadium" },
+                    { title: "Факел — Виртуоз", stadium: "EVO Stadium", fakel: true }
+                ]
+            },
+            {
+                tour: "13-й тур", date: "17 апреля 2027",
+                matches: [
+                    { title: "The Smash — FC Soroka", stadium: "EVO Stadium" },
+                    { title: "ZaDrots — АКД", stadium: "EVO Stadium" },
+                    { title: "Виртуоз — ФК Батайск", stadium: "EVO Stadium" },
+                    { title: "ФК Рассвет — Факел", stadium: "EVO Stadium", fakel: true }
+                ]
+            },
+            {
+                tour: "14-й тур", date: "24 апреля 2027",
+                matches: [
+                    { title: "Факел — The Smash", stadium: "EVO Stadium", fakel: true },
+                    { title: "FC Soroka — ZaDrots", stadium: "EVO Stadium" },
+                    { title: "АКД — Виртуоз", stadium: "EVO Stadium" },
+                    { title: "ФК Батайск — ФК Рассвет", stadium: "EVO Stadium" }
+                ]
+            }
+        ];
+
+        let currentTourIdx = 0;
+        function renderTour() {
+            const t = championshipTours[currentTourIdx];
+            document.getElementById('tour-name').textContent = t.tour;
+            document.getElementById('tour-date').textContent = t.date;
+            document.getElementById('tour-matches-list').innerHTML = t.matches.map(m => `
+                <div class="league-match-row ${m.fakel ? 'fakel-match' : ''}">
+                    <span>${m.title}</span>
+                    <span class="league-match-stadium">${m.stadium}</span>
+                </div>
+            `).join('');
+        }
+        function changeTour(dir) {
+            currentTourIdx = (currentTourIdx + dir + championshipTours.length) % championshipTours.length;
+            renderTour();
+        }
+        renderTour();
     </script>
 </body>
 </html>
