@@ -125,6 +125,11 @@ header::before {
     z-index: -2;
 }
 
+/* В тёмной теме для коротких шапок (Матчи, Статистика, Команда, Партнёрам) поднимаем фото чуть выше */
+[data-theme="dark"] header:not(:has(.huge-logo))::before {
+    background-position: center 35%;
+}
+
 header::after {
     content: '';
     position: absolute;
