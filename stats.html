@@ -6,7 +6,7 @@
     <title>ЛФК «Факел» | Статистика</title>
     <link rel="icon" type="image/png" href="img/logo.png?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -20,8 +20,23 @@
                 <span>ЛФК <em>«ФАКЕЛ»</em></span>
             </a>
         </div>
-        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙 Тёмная</button>
+        <div class="nav-right">
+            <button class="search-btn" onclick="openSearch()" title="Поиск по сайту" aria-label="Поиск">🔍</button>
+            <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙 Тёмная</button>
+        </div>
     </nav>
+
+    <div class="search-modal" id="search-modal" onclick="if(event.target === this) closeSearch()">
+        <div class="search-box">
+            <div class="search-header">
+                <input type="text" id="site-search-input" placeholder="Поиск: игрок, соперник, раздел..." oninput="runSearch(this.value)" autocomplete="off">
+                <button class="search-close" onclick="closeSearch()">×</button>
+            </div>
+            <div class="search-results" id="search-results">
+                <p class="search-hint">Начните вводить фамилию игрока, команду или название раздела...</p>
+            </div>
+        </div>
+    </div>
 
     <div class="sidebar-overlay" id="overlay" onclick="toggleMenu()"></div>
     <aside class="sidebar" id="sidebar">
@@ -60,9 +75,12 @@
         </div>
     </div>
 
+    <button id="scroll-top-btn" class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Наверх">↑</button>
+
     <footer>
         <span>ВРЕМЯ ЗАЖЕЧЬ ФАКЕЛ!</span>
         <p>© 2026, ЛФК «Факел» | Ростов-на-Дону</p>
+        <p class="footer-phone"><a href="tel:89281281604">89281281604</a></p>
     </footer>
 
     <script>
@@ -83,6 +101,48 @@
             document.getElementById('overlay').classList.toggle('active');
             document.body.style.overflow = document.body.style.overflow === 'hidden' ? 'auto' : 'hidden';
         }
+
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scroll-top-btn');
+            if (window.scrollY > 300) btn.classList.add('visible');
+            else btn.classList.remove('visible');
+        });
+
+        const searchIndex = [
+            { title: "Главная страница", desc: "Новости, календарь, турнирная таблица", url: "index.html" },
+            { title: "Матчи и расписание", desc: "Ближайшие игры Факела и туры чемпионата", url: "Веб 4.html" },
+            { title: "Статистика лиги", desc: "Бомбардиры, ассистенты, Гол+Пас", url: "stats.html" },
+            { title: "Состав команды", desc: "Все игроки ЛФК «Факел»", url: "Веб 2.html" },
+            { title: "О клубе и интересные факты", desc: "История клуба, рекорды", url: "about.html" },
+            { title: "Партнёрам", desc: "Сотрудничество и спонсорство", url: "Веб 5.html" },
+            { title: "Лазарев Андрей", desc: "Игрок • Профиль ВК", url: "https://vk.ru/an_lz", ext: true },
+            { title: "Гончаренко Артём", desc: "Игрок • Профиль ВК", url: "https://vk.ru/ffffffffffffffffffffuck_rules", ext: true },
+            { title: "Пилипенко Василий", desc: "Игрок • Профиль ВК", url: "https://vk.ru/beekepeer", ext: true },
+            { title: "Славянский Андрей", desc: "Игрок • Профиль ВК", url: "https://vk.ru/drunya55", ext: true },
+            { title: "Микрюков Никита", desc: "Игрок • Профиль ВК", url: "https://vk.ru/akul_337", ext: true },
+            { title: "Гончаренко Сергей", desc: "Игрок • Профиль ВК", url: "https://vk.ru/ms.serega_g", ext: true },
+            { title: "Блохин Андрей", desc: "Игрок • Профиль ВК", url: "https://vk.ru/sqvic", ext: true },
+            { title: "Ашихмин Антон", desc: "Игрок • Профиль ВК", url: "https://vk.ru/1akame1", ext: true },
+            { title: "Бугаенко Илья", desc: "Игрок • Профиль ВК", url: "https://vk.ru/prosto_tor", ext: true },
+            { title: "Стёпкин Даниил", desc: "Игрок • Профиль ВК", url: "https://vk.ru/dan1qqqqq", ext: true },
+            { title: "Закатин Никита", desc: "Игрок • Профиль ВК", url: "https://vk.ru/n.paychok", ext: true },
+            { title: "Иутинский Владимир", desc: "Игрок • Профиль ВК", url: "https://vk.ru/vururuu", ext: true },
+            { title: "Тимонин Валерий", desc: "Игрок • Профиль ВК", url: "https://vk.ru/reperieblani", ext: true }
+        ];
+        function openSearch() {
+            document.getElementById('search-modal').classList.add('active');
+            setTimeout(() => document.getElementById('site-search-input').focus(), 50);
+        }
+        function closeSearch() { document.getElementById('search-modal').classList.remove('active'); }
+        function runSearch(query) {
+            const box = document.getElementById('search-results');
+            const q = query.trim().toLowerCase();
+            if (!q) { box.innerHTML = '<p class="search-hint">Начните вводить фамилию игрока, команду или название раздела...</p>'; return; }
+            const found = searchIndex.filter(i => i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
+            if (!found.length) { box.innerHTML = '<p class="search-hint">Ничего не найдено</p>'; return; }
+            box.innerHTML = found.map(i => `<a href="${i.url}" ${i.ext ? 'target="_blank"' : ''} class="search-item" onclick="closeSearch()"><strong>${i.title}</strong><span>${i.desc}</span></a>`).join('');
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
 
         const leagueStats = {
             goals: {
