@@ -9,7 +9,7 @@
     <meta name="description" content="Официальный сайт ЛФК «Факел» (Ростов-на-Дону). Новости клуба, турнирная таблица, состав команды и расписание матчей.">
     <link rel="icon" type="image/png" href="img/logo.png?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -70,8 +70,8 @@
 
     <div class="container fade-in">
 
-        <!-- КРУПНЫЙ БЛОК: БЛИЖАЙШИЕ МАТЧИ ФАКЕЛА -->
-        <h2 class="section-title">БЛИЖАЙШИЕ МАТЧИ ФАКЕЛА</h2>
+        <!-- КРУПНЫЙ БЛОК: БЛИЖАЙШИЕ МАТЧИ -->
+        <h2 class="section-title">БЛИЖАЙШИЕ МАТЧИ</h2>
         <div class="match-card hero-upcoming-card" style="overflow-x: auto;">
             <table class="hero-upcoming-table" id="hero-upcoming-table">
                 <tr>
@@ -151,7 +151,7 @@
     <footer>
         <span>ВРЕМЯ ЗАЖЕЧЬ ФАКЕЛ!</span>
         <p>© 2026, ЛФК «Факел» | Ростов-на-Дону</p>
-        <p class="footer-phone">По всем вопросам: <a href="tel:89281281604">89281281604</a></p>
+        <p class="footer-phone"><a href="tel:89281281604">89281281604</a></p>
     </footer>
 
     <script>
@@ -216,7 +216,7 @@
         }
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
 
-        // БЛИЖАЙШИЕ МАТЧИ ФАКЕЛА (везде кнопка-ссылка "Стадион")
+        // БЛИЖАЙШИЕ МАТЧИ (везде кнопка-ссылка "Стадион")
         const VK_CLUB_URL = "https://vk.ru/footballclubfakel161";
         const upcomingFakel = [
             { date: "13 марта 2027 (8-й тур)", title: "Факел — ФК Батайск" },
@@ -400,7 +400,7 @@
             }
         ];
 
-        let currentTourIdx = 6; // Открываем на 7-м (последнем сыгранном) туре
+        let currentTourIdx = 6;
         function renderTour() {
             const t = championshipTours[currentTourIdx];
             document.getElementById('tour-name').textContent = t.tour;
