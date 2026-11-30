@@ -6,7 +6,7 @@
     <title>ЛФК «Факел» | Статистика</title>
     <link rel="icon" type="image/png" href="img/logo.png?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -59,19 +59,22 @@
         </ul>
     </aside>
 
-    <header id="top" class="fade-in" style="padding-bottom: 0;">
+    <header id="top" class="fade-in">
         <h1 class="title">СТАТИСТИКА</h1>
+        <p class="subtitle">ЛФК «ФАКЕЛ» • ВСЕ СЕЗОНЫ</p>
     </header>
 
     <div class="container fade-in">
-        <h2 class="section-title">EVO ВЫСШАЯ ЛИГА • СЕЗОН 2026/27</h2>
+        <h2 class="section-title">СТАТИСТИКА ИГРОКОВ КЛУБА</h2>
         <div class="match-card" style="overflow-x: auto;">
             <div class="stat-tabs">
-                <button class="stat-tab active" onclick="showStats('goals', this)">Голы</button>
+                <button class="stat-tab active" onclick="showStats('ga', this)">Г + П</button>
+                <button class="stat-tab" onclick="showStats('goals', this)">Голы</button>
                 <button class="stat-tab" onclick="showStats('assists', this)">Пасы</button>
-                <button class="stat-tab" onclick="showStats('ga', this)">Гол + Пас</button>
+                <button class="stat-tab" onclick="showStats('yc', this)">ЖК</button>
+                <button class="stat-tab" onclick="showStats('rc', this)">КК</button>
             </div>
-            <table class="standings-table" id="league-stats-table"></table>
+            <table class="standings-table" id="club-stats-table"></table>
         </div>
     </div>
 
@@ -80,7 +83,7 @@
     <footer>
         <span>ВРЕМЯ ЗАЖЕЧЬ ФАКЕЛ!</span>
         <p>© 2026, ЛФК «Факел» | Ростов-на-Дону</p>
-        <p class="footer-phone"><a href="tel:89281281604">89281281604</a></p>
+        <p class="footer-phone">По всем вопросам: <a href="tel:89281281604">89281281604</a></p>
     </footer>
 
     <script>
@@ -109,11 +112,11 @@
         });
 
         const searchIndex = [
-            { title: "Главная страница", desc: "Новости, календарь, турнирная таблица", url: "index.html" },
-            { title: "Матчи и расписание", desc: "Ближайшие игры Факела и туры чемпионата", url: "Веб 4.html" },
-            { title: "Статистика лиги", desc: "Бомбардиры, ассистенты, Гол+Пас", url: "stats.html" },
+            { title: "Главная страница", desc: "Ближайшие матчи, EVO Высшая лига, новости", url: "index.html" },
+            { title: "Матчи", desc: "3 последних матча ЛФК «Факел»", url: "Веб 4.html" },
+            { title: "Статистика Факела", desc: "Г+П, Голы, Пасы, ЖК, КК", url: "stats.html" },
             { title: "Состав команды", desc: "Все игроки ЛФК «Факел»", url: "Веб 2.html" },
-            { title: "О клубе и интересные факты", desc: "История клуба, рекорды", url: "about.html" },
+            { title: "О клубе и факты", desc: "История клуба, рекорды", url: "about.html" },
             { title: "Партнёрам", desc: "Сотрудничество и спонсорство", url: "Веб 5.html" },
             { title: "Лазарев Андрей", desc: "Игрок • Профиль ВК", url: "https://vk.ru/an_lz", ext: true },
             { title: "Гончаренко Артём", desc: "Игрок • Профиль ВК", url: "https://vk.ru/ffffffffffffffffffffuck_rules", ext: true },
@@ -144,52 +147,104 @@
         }
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
 
-        const leagueStats = {
-            goals: {
-                label: "Голы",
-                rows: [
-                    { pos: 1, name: "Очередько Владислав", team: "АКД", role: "Нападающий", val: 12 },
-                    { pos: 2, name: "Тимонин Валерий", team: "Факел", role: "Нападающий", val: 11, fakel: true },
-                    { pos: 3, name: "Тепляков Даниил", team: "The Smash", role: "Универсал", val: 8 },
-                    { pos: 4, name: "Конюх Владислав", team: "The Smash", role: "Нападающий", val: 8 },
-                    { pos: 5, name: "Карпов Сергей", team: "ФК Рассвет", role: "Универсал", val: 7 },
-                    { pos: 6, name: "Самсонов Артём", team: "ФК Рассвет", role: "Полузащитник", val: 6 },
-                    { pos: 7, name: "Гончаренко Сергей", team: "Факел", role: "Нападающий", val: 6, fakel: true },
-                    { pos: 8, name: "Востродымов Артем", team: "FC Soroka", role: "Нападающий", val: 6 },
-                    { pos: 9, name: "Самойлов Денис", team: "ФК Рассвет", role: "Нападающий", val: 5 },
-                    { pos: 10, name: "Гавель Дмитрий", team: "ФК Батайск", role: "Нападающий", val: 4 }
-                ]
-            },
-            assists: {
-                label: "Пасы",
-                rows: [
-                    { pos: 1, name: "Болдин Роман", team: "ZaDrots", role: "Нападающий", val: 6 },
-                    { pos: 2, name: "Петров Игнат", team: "ФК Батайск", role: "Защитник", val: 5 },
-                    { pos: 3, name: "Кузнецов Владимир", team: "ФК Рассвет", role: "Защитник", val: 5 },
-                    { pos: 4, name: "Сушков Данила", team: "АКД", role: "Полузащитник", val: 5 },
-                    { pos: 5, name: "Кислов Андрей", team: "ФК Рассвет", role: "Полузащитник", val: 5 },
-                    { pos: 6, name: "Мавков Арсений", team: "FC Soroka", role: "Полузащитник", val: 5 },
-                    { pos: 7, name: "Самсонов Артём", team: "ФК Рассвет", role: "Полузащитник", val: 4 },
-                    { pos: 8, name: "Тепляков Даниил", team: "The Smash", role: "Универсал", val: 4 },
-                    { pos: 9, name: "Очередько Владислав", team: "АКД", role: "Нападающий", val: 4 },
-                    { pos: 10, name: "Кракашов Глеб", team: "FC Soroka", role: "Полузащитник", val: 4 }
-                ]
-            },
-            ga: {
-                label: "Г+П",
-                rows: [
-                    { pos: 1, name: "Очередько Владислав", team: "АКД", role: "Нападающий", val: 16 },
-                    { pos: 2, name: "Тимонин Валерий", team: "Факел", role: "Нападающий", val: 14, fakel: true },
-                    { pos: 3, name: "Тепляков Даниил", team: "The Smash", role: "Универсал", val: 12 },
-                    { pos: 4, name: "Конюх Владислав", team: "The Smash", role: "Нападающий", val: 11 },
-                    { pos: 5, name: "Самсонов Артём", team: "ФК Рассвет", role: "Полузащитник", val: 10 },
-                    { pos: 6, name: "Карпов Сергей", team: "ФК Рассвет", role: "Универсал", val: 9 },
-                    { pos: 7, name: "Болдин Роман", team: "ZaDrots", role: "Нападающий", val: 9 },
-                    { pos: 8, name: "Кислов Андрей", team: "ФК Рассвет", role: "Полузащитник", val: 9 },
-                    { pos: 9, name: "Гончаренко Сергей", team: "Факел", role: "Нападающий", val: 9, fakel: true },
-                    { pos: 10, name: "Петров Игнат", team: "ФК Батайск", role: "Защитник", val: 8 }
-                ]
-            }
+        const goalsList = [
+            { name: "Гончаренко Сергей", role: "Нападающий", val: 77 },
+            { name: "Тимонин Валерий", role: "Нападающий", val: 23 },
+            { name: "Пугачев Артем", role: "Нападающий", val: 22 },
+            { name: "Ашихмин Антон", role: "Нападающий", val: 12 },
+            { name: "Гончаренко Артём", role: "Универсал", val: 12 },
+            { name: "Гасанов Джамал", role: "Нападающий", val: 9 },
+            { name: "Скворцов Даниил", role: "Полузащитник", val: 9 },
+            { name: "Дудкин Ярослав", role: "Универсал", val: 6 },
+            { name: "Лисовский Михаил", role: "Защитник", val: 6 },
+            { name: "Мякшев Руслан", role: "Полузащитник", val: 6 },
+            { name: "Сажнев Матвей", role: "Защитник", val: 5 },
+            { name: "Стёпкин Даниил", role: "Полузащитник", val: 4 },
+            { name: "Славянский Андрей", role: "Универсал", val: 4 },
+            { name: "Голованов Дмитрий", role: "Нападающий", val: 4 },
+            { name: "Иванов Данила", role: "Полузащитник", val: 4 },
+            { name: "Микрюков Никита", role: "Универсал", val: 3 },
+            { name: "Очередько Владислав", role: "Нападающий", val: 3 },
+            { name: "Великородных Виктор", role: "Нападающий", val: 3 },
+            { name: "Закатин Никита", role: "Полузащитник", val: 2 },
+            { name: "Иутинский Владимир", role: "Нападающий", val: 2 },
+            { name: "Иванцов Кирилл", role: "Нападающий", val: 2 },
+            { name: "Блохин Андрей", role: "Универсал", val: 2 },
+            { name: "Бугаенко Илья", role: "Вратарь", val: 2 },
+            { name: "Андрющенко Алексей", role: "Универсал", val: 2 },
+            { name: "Баранов Максим", role: "Защитник", val: 1 },
+            { name: "Гудков Глеб", role: "Защитник", val: 1 },
+            { name: "Попов Алексей", role: "Защитник", val: 1 },
+            { name: "Смагин Анатолий", role: "Защитник", val: 1 },
+            { name: "Писаревский Никита", role: "Защитник", val: 1 }
+        ];
+
+        const assistsList = [
+            { name: "Гончаренко Сергей", role: "Нападающий", val: 25 },
+            { name: "Тимонин Валерий", role: "Нападающий", val: 11 },
+            { name: "Гасанов Джамал", role: "Нападающий", val: 10 },
+            { name: "Закатин Никита", role: "Полузащитник", val: 6 },
+            { name: "Скворцов Даниил", role: "Полузащитник", val: 6 },
+            { name: "Пилипенко Василий", role: "Нападающий", val: 5 },
+            { name: "Славянский Андрей", role: "Универсал", val: 5 },
+            { name: "Пугачев Артем", role: "Нападающий", val: 5 },
+            { name: "Иванов Данила", role: "Полузащитник", val: 4 },
+            { name: "Ашихмин Антон", role: "Нападающий", val: 4 },
+            { name: "Иванцов Кирилл", role: "Нападающий", val: 3 },
+            { name: "Сажнев Матвей", role: "Защитник", val: 3 },
+            { name: "Мякшев Руслан", role: "Полузащитник", val: 3 },
+            { name: "Микрюков Никита", role: "Универсал", val: 3 },
+            { name: "Лисовский Михаил", role: "Защитник", val: 3 },
+            { name: "Стёпкин Даниил", role: "Полузащитник", val: 3 },
+            { name: "Гончаренко Артём", role: "Универсал", val: 3 },
+            { name: "Баранов Максим", role: "Защитник", val: 2 },
+            { name: "Голованов Дмитрий", role: "Нападающий", val: 2 },
+            { name: "Иутинский Владимир", role: "Нападающий", val: 2 },
+            { name: "Писаревский Никита", role: "Защитник", val: 2 },
+            { name: "Петров Данила", role: "Полузащитник", val: 1 },
+            { name: "Попов Алексей", role: "Защитник", val: 1 },
+            { name: "Блохин Андрей", role: "Универсал", val: 1 }
+        ];
+
+        // Автоподсчёт Г+П
+        const gaMap = {};
+        goalsList.forEach(p => { gaMap[p.name] = { name: p.name, role: p.role, val: p.val }; });
+        assistsList.forEach(p => {
+            if (gaMap[p.name]) gaMap[p.name].val += p.val;
+            else gaMap[p.name] = { name: p.name, role: p.role, val: p.val };
+        });
+        const gaList = Object.values(gaMap).sort((a, b) => b.val - a.val);
+
+        const ycList = [
+            { name: "Гончаренко Артём", role: "Универсал", val: 3 },
+            { name: "Пилипенко Василий", role: "Нападающий", val: 2 },
+            { name: "Великородных Виктор", role: "Нападающий", val: 2 },
+            { name: "Дудкин Ярослав", role: "Универсал", val: 2 },
+            { name: "Хромых Алексей", role: "Вратарь", val: 2 },
+            { name: "Мякшев Руслан", role: "Полузащитник", val: 2 },
+            { name: "Лисовский Михаил", role: "Защитник", val: 1 },
+            { name: "Лазарев Андрей", role: "Вратарь", val: 1 },
+            { name: "Сажнев Матвей", role: "Защитник", val: 1 },
+            { name: "Славянский Андрей", role: "Универсал", val: 1 },
+            { name: "Гончаренко Сергей", role: "Нападающий", val: 1 },
+            { name: "Иванов Данила", role: "Полузащитник", val: 1 }
+        ];
+
+        const rcList = [
+            { name: "Великородных Виктор", role: "Нападающий", val: 1 },
+            { name: "Дудкин Ярослав", role: "Универсал", val: 1 },
+            { name: "Пилипенко Василий", role: "Нападающий", val: 1 },
+            { name: "Хромых Алексей", role: "Вратарь", val: 1 },
+            { name: "Мякшев Руслан", role: "Полузащитник", val: 1 },
+            { name: "Гончаренко Сергей", role: "Нападающий", val: 1 }
+        ];
+
+        const clubStats = {
+            ga:      { label: "Г + П", rows: gaList, badgeClass: "" },
+            goals:   { label: "Голы",  rows: goalsList, badgeClass: "" },
+            assists: { label: "Пасы",  rows: assistsList, badgeClass: "" },
+            yc:      { label: "ЖК",    rows: ycList, badgeClass: "yc" },
+            rc:      { label: "КК",    rows: rcList, badgeClass: "rc" }
         };
 
         function showStats(type, btn) {
@@ -197,28 +252,25 @@
                 document.querySelectorAll('.stat-tab').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
             }
-            const data = leagueStats[type];
-            const table = document.getElementById('league-stats-table');
+            const data = clubStats[type];
+            const table = document.getElementById('club-stats-table');
             let html = `<tr>
-                <th style="width: 45px;">#</th>
+                <th style="width: 50px;">#</th>
                 <th class="team-cell">Игрок</th>
-                <th style="text-align:left;">Команда</th>
                 <th style="text-align:left;">Амплуа</th>
-                <th style="width: 90px;">${data.label}</th>
+                <th style="width: 100px;">${data.label}</th>
             </tr>`;
-            data.rows.forEach(r => {
-                const cls = r.fakel ? 'class="fakel-row"' : '';
-                html += `<tr ${cls}>
-                    <td>${r.pos}</td>
+            data.rows.forEach((r, idx) => {
+                html += `<tr>
+                    <td>${idx + 1}</td>
                     <td class="team-cell">${r.name}</td>
-                    <td style="text-align:left; font-weight: 700;">${r.team}</td>
                     <td style="text-align:left; color: var(--text-muted);">${r.role}</td>
-                    <td><span class="stat-badge">${r.val}</span></td>
+                    <td><span class="stat-badge ${data.badgeClass}">${r.val}</span></td>
                 </tr>`;
             });
             table.innerHTML = html;
         }
-        showStats('goals');
+        showStats('ga');
     </script>
 </body>
 </html>
