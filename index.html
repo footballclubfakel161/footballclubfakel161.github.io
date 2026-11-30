@@ -22,8 +22,24 @@
                 <span>ЛФК <em>«ФАКЕЛ»</em></span>
             </a>
         </div>
-        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙 Тёмная</button>
+        <div class="nav-right">
+            <button class="search-btn" onclick="openSearch()" title="Поиск по сайту" aria-label="Поиск">🔍</button>
+            <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙 Тёмная</button>
+        </div>
     </nav>
+
+    <!-- Модальное окно поиска -->
+    <div class="search-modal" id="search-modal" onclick="if(event.target === this) closeSearch()">
+        <div class="search-box">
+            <div class="search-header">
+                <input type="text" id="site-search-input" placeholder="Поиск: игрок, соперник, раздел..." oninput="runSearch(this.value)" autocomplete="off">
+                <button class="search-close" onclick="closeSearch()">×</button>
+            </div>
+            <div class="search-results" id="search-results">
+                <p class="search-hint">Начните вводить фамилию игрока, команду или название раздела...</p>
+            </div>
+        </div>
+    </div>
 
     <div class="sidebar-overlay" id="overlay" onclick="toggleMenu()"></div>
     <aside class="sidebar" id="sidebar">
@@ -53,20 +69,38 @@
     </header>
 
     <div class="container fade-in">
-        <h2 class="section-title">ТУРНИРНАЯ ТАБЛИЦА • EVO ВЫСШАЯ ЛИГА</h2>
-        <div class="match-card" style="overflow-x: auto; padding: 28px;">
-            <table class="standings-table" id="standings-table">
-                <tr>
-                    <th style="width: 45px;">#</th>
-                    <th class="team-cell">Команда</th>
-                    <th title="Игры">И</th>
-                    <th title="Победы">В</th>
-                    <th title="Ничьи">Н</th>
-                    <th title="Поражения">П</th>
-                    <th title="Разница голов">РГ</th>
-                    <th title="Очки">Очки</th>
-                </tr>
-            </table>
+        <h2 class="section-title">КАЛЕНДАРЬ & ТУРНИРНАЯ ТАБЛИЦА • EVO ВЫСШАЯ ЛИГА</h2>
+        <div class="calendar-standings-grid">
+            <!-- Левая карточка: Календарь -->
+            <div class="match-card calendar-card">
+                <div class="calendar-header">
+                    <span id="cal-month-title">Март 2027</span>
+                    <div class="cal-nav">
+                        <button onclick="changeCalMonth(-1)" title="Предыдущий месяц">←</button>
+                        <button onclick="changeCalMonth(1)" title="Следующий месяц">→</button>
+                    </div>
+                </div>
+                <div class="calendar-weekdays">
+                    <div>ПН</div><div>ВТ</div><div>СР</div><div>ЧТ</div><div>ПТ</div><div>СБ</div><div>ВС</div>
+                </div>
+                <div class="calendar-days" id="calendar-days"></div>
+            </div>
+
+            <!-- Правая карточка: Турнирная таблица -->
+            <div class="match-card" style="overflow-x: auto; padding: 24px;">
+                <table class="standings-table" id="standings-table">
+                    <tr>
+                        <th style="width: 40px;">#</th>
+                        <th class="team-cell">Команда</th>
+                        <th title="Игры">И</th>
+                        <th title="Победы">В</th>
+                        <th title="Ничьи">Н</th>
+                        <th title="Поражения">П</th>
+                        <th title="Разница голов">РГ</th>
+                        <th title="Очки">Очки</th>
+                    </tr>
+                </table>
+            </div>
         </div>
 
         <div id="vk-error" style="display:none; background: #ffebee; color: #c62828; padding: 20px; border-radius: 12px; margin-bottom: 30px; font-weight: bold; border: 2px solid #ef5350;"></div>
@@ -84,9 +118,13 @@
         <div class="archive-slider" id="archive-feed"></div>
     </div>
 
+    <!-- Кнопка Наверх -->
+    <button id="scroll-top-btn" class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Наверх">↑</button>
+
     <footer>
         <span>ВРЕМЯ ЗАЖЕЧЬ ФАКЕЛ!</span>
         <p>© 2026, ЛФК «Факел» | Ростов-на-Дону</p>
+        <p class="footer-phone"><a href="tel:89281281604">89281281604</a></p>
     </footer>
 
     <script>
@@ -108,6 +146,127 @@
             document.body.style.overflow = document.body.style.overflow === 'hidden' ? 'auto' : 'hidden';
         }
 
+        // Кнопка "Наверх"
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scroll-top-btn');
+            if (window.scrollY > 300) btn.classList.add('visible');
+            else btn.classList.remove('visible');
+        });
+
+        // Поиск по сайту
+        const searchIndex = [
+            { title: "Главная страница", desc: "Новости, календарь, турнирная таблица", url: "index.html" },
+            { title: "Матчи и расписание", desc: "Ближайшие игры Факела и туры чемпионата", url: "Веб 4.html" },
+            { title: "Статистика лиги", desc: "Бомбардиры, ассистенты, Гол+Пас", url: "stats.html" },
+            { title: "Состав команды", desc: "Все игроки ЛФК «Факел»", url: "Веб 2.html" },
+            { title: "О клубе и интересные факты", desc: "История клуба, рекорды", url: "about.html" },
+            { title: "Партнёрам", desc: "Сотрудничество и спонсорство", url: "Веб 5.html" },
+            { title: "Лазарев", desc: "Игрок • Профиль ВК", url: "https://vk.ru/an_lz", ext: true },
+            { title: "Гончаренко Артём", desc: "Игрок • Профиль ВК", url: "https://vk.ru/ffffffffffffffffffffuck_rules", ext: true },
+            { title: "Пилипенко", desc: "Игрок • Профиль ВК", url: "https://vk.ru/beekepeer", ext: true },
+            { title: "Славянский", desc: "Игрок • Профиль ВК", url: "https://vk.ru/drunya55", ext: true },
+            { title: "Микрюков", desc: "Игрок • Профиль ВК", url: "https://vk.ru/akul_337", ext: true },
+            { title: "Гончаренко Сергей", desc: "Игрок • Профиль ВК", url: "https://vk.ru/ms.serega_g", ext: true },
+            { title: "Блохин", desc: "Игрок • Профиль ВК", url: "https://vk.ru/sqvic", ext: true },
+            { title: "Антон", desc: "Игрок • Профиль ВК", url: "https://vk.ru/1akame1", ext: true },
+            { title: "Бугаенко Илья", desc: "Игрок • Профиль ВК", url: "https://vk.ru/prosto_tor", ext: true },
+            { title: "Стёпкин Даниил", desc: "Игрок • Профиль ВК", url: "https://vk.ru/dan1qqqqq", ext: true },
+            { title: "Закатин Никита", desc: "Игрок • Профиль ВК", url: "https://vk.ru/n.paychok", ext: true },
+            { title: "Иутинский Владимир", desc: "Игрок • Профиль ВК", url: "https://vk.ru/vururuu", ext: true },
+            { title: "Тимонин Валерий", desc: "Игрок • Профиль ВК", url: "https://vk.ru/reperieblani", ext: true },
+            { title: "Факел — ФК Батайск (13 марта)", desc: "8-й тур • EVO Stadium", url: "Веб 4.html" },
+            { title: "АКД — Факел (20 марта)", desc: "9-й тур • EVO Stadium", url: "Веб 4.html" },
+            { title: "Факел — FC Soroka (27 марта)", desc: "10-й тур • EVO Stadium", url: "Веб 4.html" },
+            { title: "ZaDrots — Факел (3 апреля)", desc: "11-й тур • EVO Stadium", url: "Веб 4.html" },
+            { title: "Факел — Виртуоз (10 апреля)", desc: "12-й тур • EVO Stadium", url: "Веб 4.html" },
+            { title: "ФК Рассвет — Факел (17 апреля)", desc: "13-й тур • EVO Stadium", url: "Веб 4.html" },
+            { title: "Факел — The Smash (24 апреля)", desc: "14-й тур • EVO Stadium", url: "Веб 4.html" }
+        ];
+
+        function openSearch() {
+            document.getElementById('search-modal').classList.add('active');
+            setTimeout(() => document.getElementById('site-search-input').focus(), 50);
+        }
+        function closeSearch() {
+            document.getElementById('search-modal').classList.remove('active');
+        }
+        function runSearch(query) {
+            const box = document.getElementById('search-results');
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                box.innerHTML = '<p class="search-hint">Начните вводить фамилию игрока, команду или название раздела...</p>';
+                return;
+            }
+            const found = searchIndex.filter(i => i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
+            if (!found.length) {
+                box.innerHTML = '<p class="search-hint">Ничего не найдено</p>';
+                return;
+            }
+            box.innerHTML = found.map(i => `
+                <a href="${i.url}" ${i.ext ? 'target="_blank"' : ''} class="search-item" onclick="closeSearch()">
+                    <strong>${i.title}</strong>
+                    <span>${i.desc}</span>
+                </a>
+            `).join('');
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+
+        // Календарь матчей
+        const calendarMonths = [
+            {
+                name: "Март 2027", year: 2027, month: 2,
+                matches: {
+                    13: { tour: "8 тур", opp: "ФК Батайск", place: "🏠" },
+                    20: { tour: "9 тур", opp: "АКД", place: "✈️" },
+                    27: { tour: "10 тур", opp: "FC Soroka", place: "🏠" }
+                }
+            },
+            {
+                name: "Апрель 2027", year: 2027, month: 3,
+                matches: {
+                    3:  { tour: "11 тур", opp: "ZaDrots", place: "✈️" },
+                    10: { tour: "12 тур", opp: "Виртуоз", place: "🏠" },
+                    17: { tour: "13 тур", opp: "ФК Рассвет", place: "✈️" },
+                    24: { tour: "14 тур", opp: "The Smash", place: "🏠" }
+                }
+            }
+        ];
+        let currentCalIdx = 0;
+
+        function renderCalendar() {
+            const m = calendarMonths[currentCalIdx];
+            document.getElementById('cal-month-title').textContent = m.name;
+            const daysContainer = document.getElementById('calendar-days');
+            daysContainer.innerHTML = '';
+
+            const firstDay = new Date(m.year, m.month, 1).getDay();
+            const offset = firstDay === 0 ? 6 : firstDay - 1;
+            const daysInMonth = new Date(m.year, m.month + 1, 0).getDate();
+
+            for (let i = 0; i < offset; i++) {
+                daysContainer.innerHTML += '<div class="cal-day empty"></div>';
+            }
+            for (let d = 1; d <= daysInMonth; d++) {
+                const match = m.matches[d];
+                if (match) {
+                    daysContainer.innerHTML += `
+                        <a href="Веб 4.html" class="cal-day has-match" title="${match.tour}: ${match.opp}">
+                            <div class="cal-match-top">${match.tour} ${match.place}</div>
+                            <div class="cal-match-badge">${d}</div>
+                            <div class="cal-match-opp">${match.opp}</div>
+                        </a>`;
+                } else {
+                    daysContainer.innerHTML += `<div class="cal-day">${d}</div>`;
+                }
+            }
+        }
+        function changeCalMonth(dir) {
+            currentCalIdx = (currentCalIdx + dir + calendarMonths.length) % calendarMonths.length;
+            renderCalendar();
+        }
+        renderCalendar();
+
+        // Турнирная таблица
         const standingsData = [
             { position: 1, name: "FC Soroka", games: 7, wins: 5, draws: 1, losses: 1, goals_diff: "16", points: 16 },
             { position: 2, name: "АКД", games: 7, wins: 5, draws: 0, losses: 2, goals_diff: "2", points: 15 },
@@ -220,8 +379,7 @@
                             <h3 class="cms-news-title" ${titleStyle}>${post.title}</h3>
                             <p class="cms-news-text">${cleanBody}</p>
                             <span class="vk-link">Подробнее в ВК</span>
-                        </a>
-                    `;
+                        </a>`;
                 } else {
                     mainContainer.innerHTML += `
                         <article class="cms-news-card">
@@ -229,8 +387,7 @@
                             <span class="cms-news-date">${post.dateStr}</span>
                             <h3 class="cms-news-title">${post.title}</h3>
                             <p class="cms-news-text">${cleanBody}</p>
-                        </article>
-                    `;
+                        </article>`;
                 }
             });
 
@@ -248,8 +405,7 @@
                                 <h3 class="cms-news-title">${post.title}</h3>
                                 <p class="cms-news-text">${cleanBody}</p>
                                 <span class="vk-link" style="margin-top:auto; padding: 10px 20px; text-align:center;">В ВК</span>
-                            </a>
-                        `;
+                            </a>`;
                     } else {
                         archiveContainer.innerHTML += `
                             <div class="archive-card">
@@ -257,8 +413,7 @@
                                 <span class="cms-news-date">${post.dateStr}</span>
                                 <h3 class="cms-news-title">${post.title}</h3>
                                 <p class="cms-news-text">${cleanBody}</p>
-                            </div>
-                        `;
+                            </div>`;
                     }
                 });
             }
