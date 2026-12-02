@@ -118,19 +118,19 @@
             { title: "Состав команды", desc: "Все игроки ЛФК «Факел»", url: "Веб 2.html" },
             { title: "О клубе и факты", desc: "История клуба, рекорды", url: "about.html" },
             { title: "Партнёрам", desc: "Сотрудничество и спонсорство", url: "Веб 5.html" },
-            { title: "Лазарев Андрей", desc: "Игрок • Профиль ВК", url: "https://vk.ru/an_lz", ext: true },
-            { title: "Гончаренко Артём", desc: "Игрок • Профиль ВК", url: "https://vk.ru/ffffffffffffffffffffuck_rules", ext: true },
-            { title: "Пилипенко Василий", desc: "Игрок • Профиль ВК", url: "https://vk.ru/beekepeer", ext: true },
-            { title: "Славянский Андрей", desc: "Игрок • Профиль ВК", url: "https://vk.ru/drunya55", ext: true },
-            { title: "Микрюков Никита", desc: "Игрок • Профиль ВК", url: "https://vk.ru/akul_337", ext: true },
-            { title: "Гончаренко Сергей", desc: "Игрок • Профиль ВК", url: "https://vk.ru/ms.serega_g", ext: true },
-            { title: "Блохин Андрей", desc: "Игрок • Профиль ВК", url: "https://vk.ru/sqvic", ext: true },
-            { title: "Ашихмин Антон", desc: "Игрок • Профиль ВК", url: "https://vk.ru/1akame1", ext: true },
-            { title: "Бугаенко Илья", desc: "Игрок • Профиль ВК", url: "https://vk.ru/prosto_tor", ext: true },
-            { title: "Стёпкин Даниил", desc: "Игрок • Профиль ВК", url: "https://vk.ru/dan1qqqqq", ext: true },
-            { title: "Закатин Никита", desc: "Игрок • Профиль ВК", url: "https://vk.ru/n.paychok", ext: true },
-            { title: "Иутинский Владимир", desc: "Игрок • Профиль ВК", url: "https://vk.ru/vururuu", ext: true },
-            { title: "Тимонин Валерий", desc: "Игрок • Профиль ВК", url: "https://vk.ru/reperieblani", ext: true }
+            { title: "Лазарев Андрей", desc: "№1 • Вратари", url: "Веб 2.html#player-1" },
+            { title: "Гончаренко Артём", desc: "№2 • Защитники", url: "Веб 2.html#player-2" },
+            { title: "Пилипенко Василий", desc: "№3 • Защитники", url: "Веб 2.html#player-3" },
+            { title: "Славянский Андрей", desc: "№8 • Защитники", url: "Веб 2.html#player-8" },
+            { title: "Микрюков Никита", desc: "№12 • Защитники", url: "Веб 2.html#player-12" },
+            { title: "Гончаренко Сергей", desc: "№9 • Полузащитники", url: "Веб 2.html#player-9" },
+            { title: "Блохин Андрей", desc: "№4 • Полузащитники", url: "Веб 2.html#player-4" },
+            { title: "Ашихмин Антон", desc: "№14 • Полузащитники", url: "Веб 2.html#player-14" },
+            { title: "Бугаенко Илья", desc: "№69 • Полузащитники", url: "Веб 2.html#player-69" },
+            { title: "Стёпкин Даниил", desc: "№70 • Полузащитники", url: "Веб 2.html#player-70" },
+            { title: "Закатин Никита", desc: "№20 • Полузащитники", url: "Веб 2.html#player-20" },
+            { title: "Иутинский Владимир", desc: "№30 • Полузащитники", url: "Веб 2.html#player-30" },
+            { title: "Тимонин Валерий", desc: "№7 • Нападающие", url: "Веб 2.html#player-7" }
         ];
         function openSearch() {
             document.getElementById('search-modal').classList.add('active');
@@ -143,7 +143,7 @@
             if (!q) { box.innerHTML = '<p class="search-hint">Начните вводить фамилию игрока, команду или название раздела...</p>'; return; }
             const found = searchIndex.filter(i => i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
             if (!found.length) { box.innerHTML = '<p class="search-hint">Ничего не найдено</p>'; return; }
-            box.innerHTML = found.map(i => `<a href="${i.url}" ${i.ext ? 'target="_blank"' : ''} class="search-item" onclick="closeSearch()"><strong>${i.title}</strong><span>${i.desc}</span></a>`).join('');
+            box.innerHTML = found.map(i => `<a href="${i.url}" class="search-item" onclick="closeSearch()"><strong>${i.title}</strong><span>${i.desc}</span></a>`).join('');
         }
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
 
