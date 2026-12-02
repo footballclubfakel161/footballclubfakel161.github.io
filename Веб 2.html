@@ -13,6 +13,7 @@
             text-decoration: none;
             color: inherit;
             transition: transform 0.2s;
+            scroll-margin-top: 90px;
         }
         .player-card-link:hover { transform: translateY(-3px); }
     </style>
@@ -132,7 +133,7 @@
             { title: "Состав команды", desc: "Все игроки ЛФК «Факел»", url: "Веб 2.html" },
             { title: "О клубе и факты", desc: "История клуба, рекорды", url: "about.html" },
             { title: "Партнёрам", desc: "Сотрудничество и спонсорство", url: "Веб 5.html" },
-            ...playersList.map(p => ({ title: p.name, desc: `№${p.number} • ${p.category} • Профиль ВК`, url: p.vk, ext: true }))
+            ...playersList.map(p => ({ title: p.name, desc: `№${p.number} • ${p.category}`, url: `Веб 2.html#player-${p.number}` }))
         ];
         function openSearch() {
             document.getElementById('search-modal').classList.add('active');
@@ -145,7 +146,7 @@
             if (!q) { box.innerHTML = '<p class="search-hint">Начните вводить фамилию игрока, команду или название раздела...</p>'; return; }
             const found = searchIndex.filter(i => i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
             if (!found.length) { box.innerHTML = '<p class="search-hint">Ничего не найдено</p>'; return; }
-            box.innerHTML = found.map(i => `<a href="${i.url}" ${i.ext ? 'target="_blank"' : ''} class="search-item" onclick="closeSearch()"><strong>${i.title}</strong><span>${i.desc}</span></a>`).join('');
+            box.innerHTML = found.map(i => `<a href="${i.url}" class="search-item" onclick="closeSearch()"><strong>${i.title}</strong><span>${i.desc}</span></a>`).join('');
         }
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
 
@@ -163,7 +164,7 @@
                         const roleDisplay = category === "Вратари" ? "Вратарь" : category === "Защитники" ? "Защитник" : category === "Полузащитники" ? "Полузащитник" : "Нападающий";
 
                         html += `
-                        <a href="${player.vk}" target="_blank" class="player-card-link" title="Открыть профиль ${player.name} в ВК">
+                        <a href="${player.vk}" target="_blank" id="player-${player.number}" class="player-card-link" title="Открыть профиль ${player.name} в ВК">
                             <article class="card-detail">
                                 <img src="${player.image}" onerror="this.src='img/logo.png?v=2'" alt="${player.name}">
                                 <div class="card-content">
