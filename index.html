@@ -9,7 +9,7 @@
     <meta name="description" content="Официальный сайт ЛФК «Факел» (Ростов-на-Дону). Новости клуба, турнирные таблицы РОЛФЛ и EVO, состав команды и расписание матчей.">
     <link rel="icon" type="image/png" href="img/logo.png?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -70,19 +70,14 @@
 
     <div class="container fade-in">
 
-        <!-- БЛИЖАЙШИЕ МАТЧИ (РОЛФЛ) -->
+        <!-- БЛИЖАЙШИЕ МАТЧИ (РОЛФЛ ПО ДАТАМ) -->
         <h2 class="section-title">БЛИЖАЙШИЕ МАТЧИ</h2>
         <div class="match-card hero-upcoming-card" style="overflow-x: auto;">
             <table class="hero-upcoming-table" id="hero-upcoming-table">
                 <tr>
-                    <th style="text-align:left; width: 42%;">Дата и турнир</th>
+                    <th style="text-align:left; width: 42%;">Дата (РОЛФЛ)</th>
                     <th style="text-align:left; width: 34%;">Соперник</th>
                     <th style="text-align:right; width: 24%;">Стадион</th>
-                </tr>
-                <tr>
-                    <td style="text-align:left;">Каждое воскресенье (кроме 2 новогодних недель)<br><span style="font-size: 14px; color: var(--brand-light);">РОЛФЛ • Премьер лига 5x5</span></td>
-                    <td style="text-align:left;"><a href="https://vk.ru/footballclubfakel161" target="_blank" class="stadium-link">Узнать в ВК</a></td>
-                    <td style="text-align:right;" class="hero-match-title">СК «Дон»</td>
                 </tr>
             </table>
         </div>
@@ -92,11 +87,11 @@
         <div class="match-card" style="overflow-x: auto;">
             <div class="league-switcher">
                 <button class="league-btn active" onclick="switchChampionship('rolfl', this)">
-                    <img src="img/rolfl.jpg" alt="РОЛФЛ">
+                    <img src="img/rolfl.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='img/rolfl.png';}" alt="РОЛФЛ">
                     <span>РОЛФЛ • Премьер лига</span>
                 </button>
                 <button class="league-btn" onclick="switchChampionship('evo', this)">
-                    <img src="img/evo.jpg" alt="EVO">
+                    <img src="img/evo.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='img/evo.png';}" alt="EVO">
                     <span>EVO • Высшая лига</span>
                 </button>
             </div>
@@ -220,6 +215,25 @@
             box.innerHTML = found.map(i => `<a href="${i.url}" class="search-item" onclick="closeSearch()"><strong>${i.title}</strong><span>${i.desc}</span></a>`).join('');
         }
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+
+        // БЛИЖАЙШИЕ МАТЧИ (каждое воскресенье, кроме 2 новогодних недель)
+        const VK_CLUB_URL = "https://vk.ru/footballclubfakel161";
+        const upcomingRolfl = [
+            { date: "20 декабря 2026 (3-й тур)" },
+            { date: "10 января 2027 (4-й тур)" },
+            { date: "17 января 2027 (5-й тур)" },
+            { date: "24 января 2027 (6-й тур)" },
+            { date: "31 января 2027 (7-й тур)" },
+            { date: "07 февраля 2027 (8-й тур)" }
+        ];
+        const heroUpTable = document.getElementById('hero-upcoming-table');
+        upcomingRolfl.forEach(m => {
+            heroUpTable.innerHTML += `<tr>
+                <td style="text-align:left;">${m.date}</td>
+                <td style="text-align:left;"><a href="${VK_CLUB_URL}" target="_blank" class="stadium-link">Узнать в ВК</a></td>
+                <td style="text-align:right;" class="hero-match-title">СК «Дон»</td>
+            </tr>`;
+        });
 
         // ДАННЫЕ ЧЕМПИОНАТОВ (РОЛФЛ и EVO)
         const leaguesData = {
