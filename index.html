@@ -6,10 +6,10 @@
     <title>ЛФК «Факел» | Официальный сайт</title>
     <meta name="yandex-verification" content="e451a9e4c06fc21d" />
     <meta name="google-site-verification" content="RDPjYXaU6L1xLioAc0-0Ysqh7YkracRaZ3hScbR6tI0" />
-    <meta name="description" content="Официальный сайт ЛФК «Факел» (Ростов-на-Дону). Новости клуба, турнирная таблица, состав команды и расписание матчей.">
+    <meta name="description" content="Официальный сайт ЛФК «Факел» (Ростов-на-Дону). Новости клуба, турнирные таблицы РОЛФЛ и EVO, состав команды и расписание матчей.">
     <link rel="icon" type="image/png" href="img/logo.png?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -70,21 +70,37 @@
 
     <div class="container fade-in">
 
-        <!-- КРУПНЫЙ БЛОК: БЛИЖАЙШИЕ МАТЧИ -->
+        <!-- БЛИЖАЙШИЕ МАТЧИ (РОЛФЛ) -->
         <h2 class="section-title">БЛИЖАЙШИЕ МАТЧИ</h2>
         <div class="match-card hero-upcoming-card" style="overflow-x: auto;">
             <table class="hero-upcoming-table" id="hero-upcoming-table">
                 <tr>
-                    <th style="text-align:left; width: 34%;">Дата</th>
-                    <th style="text-align:left; width: 44%;">Матч</th>
-                    <th style="text-align:right; width: 22%;">Стадион</th>
+                    <th style="text-align:left; width: 42%;">Дата и турнир</th>
+                    <th style="text-align:left; width: 34%;">Соперник</th>
+                    <th style="text-align:right; width: 24%;">Стадион</th>
+                </tr>
+                <tr>
+                    <td style="text-align:left;">Каждое воскресенье (кроме 2 новогодних недель)<br><span style="font-size: 14px; color: var(--brand-light);">РОЛФЛ • Премьер лига 5x5</span></td>
+                    <td style="text-align:left;"><a href="https://vk.ru/footballclubfakel161" target="_blank" class="stadium-link">Узнать в ВК</a></td>
+                    <td style="text-align:right;" class="hero-match-title">СК «Дон»</td>
                 </tr>
             </table>
         </div>
 
-        <!-- ОБЪЕДИНЁННЫЙ БЛОК: EVO ВЫСШАЯ ЛИГА -->
-        <h2 class="section-title">EVO ВЫСШАЯ ЛИГА</h2>
+        <!-- ЧЕМПИОНАТЫ (РОЛФЛ + EVO) -->
+        <h2 class="section-title">ЧЕМПИОНАТЫ</h2>
         <div class="match-card" style="overflow-x: auto;">
+            <div class="league-switcher">
+                <button class="league-btn active" onclick="switchChampionship('rolfl', this)">
+                    <img src="img/rolfl.jpg" alt="РОЛФЛ">
+                    <span>РОЛФЛ • Премьер лига</span>
+                </button>
+                <button class="league-btn" onclick="switchChampionship('evo', this)">
+                    <img src="img/evo.jpg" alt="EVO">
+                    <span>EVO • Высшая лига</span>
+                </button>
+            </div>
+
             <div class="evo-tabs">
                 <button class="evo-tab active" onclick="switchEvoTab('standings', this)">Турнирная таблица</button>
                 <button class="evo-tab" onclick="switchEvoTab('matches', this)">Матчи</button>
@@ -93,27 +109,16 @@
 
             <!-- Вкладка 1: Турнирная таблица -->
             <div id="evo-standings" class="evo-panel active">
-                <table class="standings-table" id="standings-table">
-                    <tr>
-                        <th style="width: 45px;">#</th>
-                        <th class="team-cell">Команда</th>
-                        <th title="Игры">И</th>
-                        <th title="Победы">В</th>
-                        <th title="Ничьи">Н</th>
-                        <th title="Поражения">П</th>
-                        <th title="Разница голов">РГ</th>
-                        <th title="Очки">Очки</th>
-                    </tr>
-                </table>
+                <table class="standings-table" id="standings-table"></table>
             </div>
 
-            <!-- Вкладка 2: Матчи (все 14 туров с результатами) -->
+            <!-- Вкладка 2: Матчи -->
             <div id="evo-matches" class="evo-panel">
                 <div class="tour-switcher-header">
                     <button class="tour-nav-btn" onclick="changeTour(-1)" title="Предыдущий тур">←</button>
                     <div class="tour-switcher-title">
-                        <span id="tour-name">7-й тур</span>
-                        <span class="tour-switcher-date" id="tour-date">17–18 октября 2026</span>
+                        <span id="tour-name"></span>
+                        <span class="tour-switcher-date" id="tour-date"></span>
                     </div>
                     <button class="tour-nav-btn" onclick="changeTour(1)" title="Следующий тур">→</button>
                 </div>
@@ -123,9 +128,9 @@
             <!-- Вкладка 3: Статистика лиги -->
             <div id="evo-stats" class="evo-panel">
                 <div class="stat-tabs">
-                    <button class="stat-tab active" onclick="showLeagueStats('goals', this)">Голы</button>
-                    <button class="stat-tab" onclick="showLeagueStats('assists', this)">Пасы</button>
-                    <button class="stat-tab" onclick="showLeagueStats('ga', this)">Гол + Пас</button>
+                    <button class="stat-tab active" data-stat="ga" onclick="showLeagueStats('ga', this)">Гол + Пас</button>
+                    <button class="stat-tab" data-stat="goals" onclick="showLeagueStats('goals', this)">Голы</button>
+                    <button class="stat-tab" data-stat="assists" onclick="showLeagueStats('assists', this)">Пасы</button>
                 </div>
                 <table class="standings-table" id="league-stats-table"></table>
             </div>
@@ -179,10 +184,9 @@
             else btn.classList.remove('visible');
         });
 
-        // Поиск по сайту
         const searchIndex = [
-            { title: "Главная страница", desc: "Ближайшие матчи, EVO Высшая лига, новости", url: "index.html" },
-            { title: "Матчи", desc: "3 последних матча ЛФК «Факел»", url: "Веб 4.html" },
+            { title: "Главная страница", desc: "Ближайшие матчи, РОЛФЛ и EVO, новости", url: "index.html" },
+            { title: "Матчи", desc: "Последние матчи ЛФК «Факел»", url: "Веб 4.html" },
             { title: "Статистика Факела", desc: "Г+П, Голы, Пасы, ЖК, КК", url: "stats.html" },
             { title: "Состав команды", desc: "Все игроки ЛФК «Факел»", url: "Веб 2.html" },
             { title: "О клубе и факты", desc: "История клуба, рекорды", url: "about.html" },
@@ -192,6 +196,7 @@
             { title: "Пилипенко Василий", desc: "№3 • Защитники", url: "Веб 2.html#player-3" },
             { title: "Славянский Андрей", desc: "№8 • Защитники", url: "Веб 2.html#player-8" },
             { title: "Микрюков Никита", desc: "№12 • Защитники", url: "Веб 2.html#player-12" },
+            { title: "Попов Алексей", desc: "№50 • Защитники", url: "Веб 2.html#player-50" },
             { title: "Гончаренко Сергей", desc: "№9 • Полузащитники", url: "Веб 2.html#player-9" },
             { title: "Блохин Андрей", desc: "№4 • Полузащитники", url: "Веб 2.html#player-4" },
             { title: "Ашихмин Антон", desc: "№14 • Полузащитники", url: "Веб 2.html#player-14" },
@@ -216,27 +221,294 @@
         }
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
 
-        // БЛИЖАЙШИЕ МАТЧИ (везде кнопка-ссылка "Стадион")
-        const VK_CLUB_URL = "https://vk.ru/footballclubfakel161";
-        const upcomingFakel = [
-            { date: "13 марта 2027 (8-й тур)", title: "Факел — ФК Батайск" },
-            { date: "20 марта 2027 (9-й тур)", title: "АКД — Факел" },
-            { date: "27 марта 2027 (10-й тур)", title: "Факел — FC Soroka" },
-            { date: "03 апреля 2027 (11-й тур)", title: "ZaDrots — Факел" },
-            { date: "10 апреля 2027 (12-й тур)", title: "Факел — Виртуоз" },
-            { date: "17 апреля 2027 (13-й тур)", title: "ФК Рассвет — Факел" },
-            { date: "24 апреля 2027 (14-й тур)", title: "Факел — The Smash" }
-        ];
-        const heroUpTable = document.getElementById('hero-upcoming-table');
-        upcomingFakel.forEach(m => {
-            heroUpTable.innerHTML += `<tr>
-                <td style="text-align:left;">${m.date}</td>
-                <td style="text-align:left;" class="hero-match-title">${m.title}</td>
-                <td style="text-align:right;"><a href="${VK_CLUB_URL}" target="_blank" class="stadium-link" title="Узнать стадион в группе ВК">Стадион</a></td>
-            </tr>`;
-        });
+        // ДАННЫЕ ЧЕМПИОНАТОВ (РОЛФЛ и EVO)
+        const leaguesData = {
+            rolfl: {
+                defaultTour: 1,
+                standings: [
+                    { position: 1, name: "Красный Сулин", games: 2, wins: 2, draws: 0, losses: 0, goals_diff: "7", points: 6 },
+                    { position: 2, name: "Кватра", games: 2, wins: 2, draws: 0, losses: 0, goals_diff: "2", points: 6 },
+                    { position: 3, name: "АГРО МОЛЛ", games: 2, wins: 1, draws: 1, losses: 0, goals_diff: "6", points: 4 },
+                    { position: 4, name: "МФК «АГРОПАРТНЕР»", games: 1, wins: 1, draws: 0, losses: 0, goals_diff: "7", points: 3 },
+                    { position: 5, name: "Песчаный карьер", games: 2, wins: 1, draws: 0, losses: 1, goals_diff: "2", points: 3 },
+                    { position: 6, name: "Сбербанк", games: 2, wins: 1, draws: 0, losses: 1, goals_diff: "-2", points: 3 },
+                    { position: 7, name: "МФК Восход", games: 2, wins: 1, draws: 0, losses: 1, goals_diff: "5", points: 3 },
+                    { position: 8, name: "WHATSUBS", games: 1, wins: 1, draws: 0, losses: 0, goals_diff: "4", points: 3 },
+                    { position: 9, name: "Стимул", games: 2, wins: 1, draws: 0, losses: 1, goals_diff: "2", points: 3 },
+                    { position: 10, name: "Перспектива", games: 1, wins: 1, draws: 0, losses: 0, goals_diff: "2", points: 3 },
+                    { position: 11, name: "Факел", games: 2, wins: 1, draws: 0, losses: 1, goals_diff: "2", points: 3 },
+                    { position: 12, name: "Торпедо French-Auto", games: 2, wins: 1, draws: 0, losses: 1, goals_diff: "-3", points: 3 },
+                    { position: 13, name: "Ice Cross", games: 1, wins: 0, draws: 1, losses: 0, goals_diff: "0", points: 1 },
+                    { position: 14, name: "Карат", games: 1, wins: 0, draws: 0, losses: 1, goals_diff: "-2", points: 0 },
+                    { position: 15, name: "BTSK", games: 1, wins: 0, draws: 0, losses: 1, goals_diff: "-2", points: 0 },
+                    { position: 16, name: "Роствертол", games: 2, wins: 0, draws: 0, losses: 2, goals_diff: "-9", points: 0 },
+                    { position: 17, name: "Страховой партнер", games: 2, wins: 0, draws: 0, losses: 2, goals_diff: "-9", points: 0 },
+                    { position: 18, name: "РСК", games: 2, wins: 0, draws: 0, losses: 2, goals_diff: "-12", points: 0 }
+                ],
+                tours: [
+                    {
+                        tour: "1-й тур", date: "06 декабря 2026 • СК «Дон»",
+                        matches: [
+                            { title: "Стимул — РСК", score: "9 : 1" },
+                            { title: "BTSK — Перспектива", score: "2 : 4" },
+                            { title: "Кватра — МФК Восход", score: "5 : 4" },
+                            { title: "АГРО МОЛЛ — Ice Cross", score: "3 : 3" },
+                            { title: "Красный Сулин — Карат", score: "5 : 3" },
+                            { title: "Сбербанк — Песчаный карьер", score: "2 : 5" },
+                            { title: "Роствертол — Факел", score: "2 : 5", fakel: true },
+                            { title: "Торпедо French-Auto — Страховой партнер", score: "5 : 1" }
+                        ]
+                    },
+                    {
+                        tour: "2-й тур", date: "13 декабря 2026 • ФОК «Новое поколение»",
+                        matches: [
+                            { title: "Стимул — АГРО МОЛЛ", score: "1 : 7" },
+                            { title: "Песчаный карьер — Кватра", score: "3 : 4" },
+                            { title: "Сбербанк — Факел", score: "3 : 2", fakel: true },
+                            { title: "МФК Восход — Роствертол", score: "9 : 3" },
+                            { title: "МФК «АГРОПАРТНЕР» — Торпедо French-Auto", score: "8 : 1" },
+                            { title: "WHATSUBS — РСК", score: "6 : 2" },
+                            { title: "Красный Сулин — Страховой партнер", score: "8 : 3" }
+                        ]
+                    }
+                ],
+                stats: {
+                    ga: {
+                        label: "Г+П",
+                        rows: [
+                            { pos: 1, name: "Славецкий Владимир", team: "Стимул", role: "Нападающий", val: 6 },
+                            { pos: 2, name: "Голубев Александр", team: "МФК Восход", role: "Полузащитник", val: 6 },
+                            { pos: 3, name: "Ильичев Павел", team: "МФК Восход", role: "Нападающий", val: 6 },
+                            { pos: 4, name: "Сергиенко Денис", team: "МФК «АГРОПАРТНЕР»", role: "Полузащитник", val: 5 },
+                            { pos: 5, name: "Подопригора Никита", team: "Красный Сулин", role: "Нападающий", val: 4 },
+                            { pos: 6, name: "Воронин Евгений", team: "Красный Сулин", role: "Универсал", val: 4 },
+                            { pos: 7, name: "Журавлев Игорь", team: "Стимул", role: "Полузащитник", val: 3 },
+                            { pos: 8, name: "Лотник Владимир", team: "Торпедо French-Auto", role: "Полузащитник", val: 3 },
+                            { pos: 9, name: "Попов Эдуард", team: "Песчаный карьер", role: "Защитник", val: 3 },
+                            { pos: 10, name: "Петренко Никита", team: "WHATSUBS", role: "Полузащитник", val: 3 }
+                        ]
+                    },
+                    goals: {
+                        label: "Голы",
+                        rows: [
+                            { pos: 1, name: "Ильичев Павел", team: "МФК Восход", role: "Нападающий", val: 6 },
+                            { pos: 2, name: "Сергиенко Денис", team: "МФК «АГРОПАРТНЕР»", role: "Полузащитник", val: 5 },
+                            { pos: 3, name: "Славецкий Владимир", team: "Стимул", role: "Нападающий", val: 4 },
+                            { pos: 4, name: "Огарков Антон", team: "Кватра", role: "Нападающий", val: 3 },
+                            { pos: 5, name: "Ковтунов Александр", team: "Кватра", role: "Нападающий", val: 3 },
+                            { pos: 6, name: "Подопригора Никита", team: "Красный Сулин", role: "Нападающий", val: 3 }
+                        ]
+                    },
+                    assists: {
+                        label: "Пасы",
+                        rows: []
+                    }
+                }
+            },
+            evo: {
+                defaultTour: 6,
+                standings: [
+                    { position: 1, name: "FC Soroka", games: 7, wins: 5, draws: 1, losses: 1, goals_diff: "16", points: 16 },
+                    { position: 2, name: "АКД", games: 7, wins: 5, draws: 0, losses: 2, goals_diff: "2", points: 15 },
+                    { position: 3, name: "The Smash", games: 7, wins: 4, draws: 0, losses: 3, goals_diff: "6", points: 12 },
+                    { position: 4, name: "ZaDrots", games: 7, wins: 3, draws: 1, losses: 3, goals_diff: "4", points: 10 },
+                    { position: 5, name: "ФК Рассвет", games: 7, wins: 3, draws: 1, losses: 3, goals_diff: "-4", points: 10 },
+                    { position: 6, name: "ФК Батайск", games: 7, wins: 3, draws: 1, losses: 3, goals_diff: "-2", points: 10 },
+                    { position: 7, name: "Факел", games: 7, wins: 2, draws: 0, losses: 5, goals_diff: "-5", points: 6 },
+                    { position: 8, name: "Виртуоз", games: 7, wins: 1, draws: 0, losses: 6, goals_diff: "-17", points: 3 }
+                ],
+                tours: [
+                    {
+                        tour: "1-й тур", date: "05–06 сентября 2026",
+                        matches: [
+                            { title: "FC Soroka — Виртуоз", score: "6 : 3" },
+                            { title: "The Smash — ZaDrots", score: "4 : 5" },
+                            { title: "ФК Батайск — Факел", score: "3 : 2", fakel: true },
+                            { title: "АКД — ФК Рассвет", score: "7 : 5" }
+                        ]
+                    },
+                    {
+                        tour: "2-й тур", date: "12–13 сентября 2026",
+                        matches: [
+                            { title: "ФК Рассвет — FC Soroka", score: "10 : 10" },
+                            { title: "Факел — АКД", score: "8 : 4", fakel: true },
+                            { title: "ФК Батайск — The Smash", score: "2 : 9" },
+                            { title: "Виртуоз — ZaDrots", score: "4 : 2" }
+                        ]
+                    },
+                    {
+                        tour: "3-й тур", date: "19–20 сентября 2026",
+                        matches: [
+                            { title: "FC Soroka — Факел", score: "5 : 0 (ТП)", fakel: true },
+                            { title: "ZaDrots — ФК Рассвет", score: "9 : 3" },
+                            { title: "The Smash — Виртуоз", score: "2 : 0" },
+                            { title: "АКД — ФК Батайск", score: "5 : 4" }
+                        ]
+                    },
+                    {
+                        tour: "4-й тур", date: "26–27 сентября 2026",
+                        matches: [
+                            { title: "ФК Рассвет — Виртуоз", score: "3 : 1" },
+                            { title: "АКД — The Smash", score: "3 : 2" },
+                            { title: "Факел — ZaDrots", score: "1 : 3", fakel: true },
+                            { title: "ФК Батайск — FC Soroka", score: "4 : 3" }
+                        ]
+                    },
+                    {
+                        tour: "5-й тур", date: "03–04 октября 2026",
+                        matches: [
+                            { title: "Виртуоз — Факел", score: "5 : 7", fakel: true },
+                            { title: "ZaDrots — ФК Батайск", score: "2 : 2" },
+                            { title: "FC Soroka — АКД", score: "5 : 0 (ТП)" },
+                            { title: "The Smash — ФК Рассвет", score: "5 : 4" }
+                        ]
+                    },
+                    {
+                        tour: "6-й тур", date: "10–11 октября 2026",
+                        matches: [
+                            { title: "FC Soroka — The Smash", score: "4 : 1" },
+                            { title: "ФК Батайск — Виртуоз", score: "5 : 0 (ТП)" },
+                            { title: "АКД — ZaDrots", score: "4 : 2" },
+                            { title: "Факел — ФК Рассвет", score: "3 : 5", fakel: true }
+                        ]
+                    },
+                    {
+                        tour: "7-й тур", date: "17–18 октября 2026",
+                        matches: [
+                            { title: "Виртуоз — АКД", score: "0 : 5 (ТП)" },
+                            { title: "ZaDrots — FC Soroka", score: "2 : 3" },
+                            { title: "The Smash — Факел", score: "5 : 4", fakel: true },
+                            { title: "ФК Рассвет — ФК Батайск", score: "5 : 4" }
+                        ]
+                    },
+                    {
+                        tour: "8-й тур", date: "13 марта 2027",
+                        matches: [
+                            { title: "ZaDrots — The Smash", score: "– : –" },
+                            { title: "Факел — ФК Батайск", score: "– : –", fakel: true },
+                            { title: "ФК Рассвет — АКД", score: "– : –" },
+                            { title: "Виртуоз — FC Soroka", score: "– : –" }
+                        ]
+                    },
+                    {
+                        tour: "9-й тур", date: "20 марта 2027",
+                        matches: [
+                            { title: "The Smash — ФК Батайск", score: "– : –" },
+                            { title: "АКД — Факел", score: "– : –", fakel: true },
+                            { title: "FC Soroka — ФК Рассвет", score: "– : –" },
+                            { title: "ZaDrots — Виртуоз", score: "– : –" }
+                        ]
+                    },
+                    {
+                        tour: "10-й тур", date: "27 марта 2027",
+                        matches: [
+                            { title: "Виртуоз — The Smash", score: "– : –" },
+                            { title: "ФК Батайск — АКД", score: "– : –" },
+                            { title: "Факел — FC Soroka", score: "– : –", fakel: true },
+                            { title: "ФК Рассвет — ZaDrots", score: "– : –" }
+                        ]
+                    },
+                    {
+                        tour: "11-й тур", date: "03 апреля 2027",
+                        matches: [
+                            { title: "The Smash — АКД", score: "– : –" },
+                            { title: "FC Soroka — ФК Батайск", score: "– : –" },
+                            { title: "ZaDrots — Факел", score: "– : –", fakel: true },
+                            { title: "Виртуоз — ФК Рассвет", score: "– : –" }
+                        ]
+                    },
+                    {
+                        tour: "12-й тур", date: "10 апреля 2027",
+                        matches: [
+                            { title: "ФК Рассвет — The Smash", score: "– : –" },
+                            { title: "АКД — FC Soroka", score: "– : –" },
+                            { title: "ФК Батайск — ZaDrots", score: "– : –" },
+                            { title: "Факел — Виртуоз", score: "– : –", fakel: true }
+                        ]
+                    },
+                    {
+                        tour: "13-й тур", date: "17 апреля 2027",
+                        matches: [
+                            { title: "The Smash — FC Soroka", score: "– : –" },
+                            { title: "ZaDrots — АКД", score: "– : –" },
+                            { title: "Виртуоз — ФК Батайск", score: "– : –" },
+                            { title: "ФК Рассвет — Факел", score: "– : –", fakel: true }
+                        ]
+                    },
+                    {
+                        tour: "14-й тур", date: "24 апреля 2027",
+                        matches: [
+                            { title: "Факел — The Smash", score: "– : –", fakel: true },
+                            { title: "FC Soroka — ZaDrots", score: "– : –" },
+                            { title: "АКД — Виртуоз", score: "– : –" },
+                            { title: "ФК Батайск — ФК Рассвет", score: "– : –" }
+                        ]
+                    }
+                ],
+                stats: {
+                    ga: {
+                        label: "Г+П",
+                        rows: [
+                            { pos: 1, name: "Очередько Владислав", team: "АКД", role: "Нападающий", val: 16 },
+                            { pos: 2, name: "Тимонин Валерий", team: "Факел", role: "Нападающий", val: 14, fakel: true },
+                            { pos: 3, name: "Тепляков Даниил", team: "The Smash", role: "Универсал", val: 12 },
+                            { pos: 4, name: "Конюх Владислав", team: "The Smash", role: "Нападающий", val: 11 },
+                            { pos: 5, name: "Самсонов Артём", team: "ФК Рассвет", role: "Полузащитник", val: 10 },
+                            { pos: 6, name: "Карпов Сергей", team: "ФК Рассвет", role: "Универсал", val: 9 },
+                            { pos: 7, name: "Болдин Роман", team: "ZaDrots", role: "Нападающий", val: 9 },
+                            { pos: 8, name: "Кислов Андрей", team: "ФК Рассвет", role: "Полузащитник", val: 9 },
+                            { pos: 9, name: "Гончаренко Сергей", team: "Факел", role: "Нападающий", val: 9, fakel: true },
+                            { pos: 10, name: "Петров Игнат", team: "ФК Батайск", role: "Защитник", val: 8 }
+                        ]
+                    },
+                    goals: {
+                        label: "Голы",
+                        rows: [
+                            { pos: 1, name: "Очередько Владислав", team: "АКД", role: "Нападающий", val: 12 },
+                            { pos: 2, name: "Тимонин Валерий", team: "Факел", role: "Нападающий", val: 11, fakel: true },
+                            { pos: 3, name: "Тепляков Даниил", team: "The Smash", role: "Универсал", val: 8 },
+                            { pos: 4, name: "Конюх Владислав", team: "The Smash", role: "Нападающий", val: 8 },
+                            { pos: 5, name: "Карпов Сергей", team: "ФК Рассвет", role: "Универсал", val: 7 },
+                            { pos: 6, name: "Самсонов Артём", team: "ФК Рассвет", role: "Полузащитник", val: 6 },
+                            { pos: 7, name: "Гончаренко Сергей", team: "Факел", role: "Нападающий", val: 6, fakel: true },
+                            { pos: 8, name: "Востродымов Артем", team: "FC Soroka", role: "Нападающий", val: 6 },
+                            { pos: 9, name: "Самойлов Денис", team: "ФК Рассвет", role: "Нападающий", val: 5 },
+                            { pos: 10, name: "Гавель Дмитрий", team: "ФК Батайск", role: "Нападающий", val: 4 }
+                        ]
+                    },
+                    assists: {
+                        label: "Пасы",
+                        rows: [
+                            { pos: 1, name: "Болдин Роман", team: "ZaDrots", role: "Нападающий", val: 6 },
+                            { pos: 2, name: "Петров Игнат", team: "ФК Батайск", role: "Защитник", val: 5 },
+                            { pos: 3, name: "Кузнецов Владимир", team: "ФК Рассвет", role: "Защитник", val: 5 },
+                            { pos: 4, name: "Сушков Данила", team: "АКД", role: "Полузащитник", val: 5 },
+                            { pos: 5, name: "Кислов Андрей", team: "ФК Рассвет", role: "Полузащитник", val: 5 },
+                            { pos: 6, name: "Мавков Арсений", team: "FC Soroka", role: "Полузащитник", val: 5 },
+                            { pos: 7, name: "Самсонов Артём", team: "ФК Рассвет", role: "Полузащитник", val: 4 },
+                            { pos: 8, name: "Тепляков Даниил", team: "The Smash", role: "Универсал", val: 4 },
+                            { pos: 9, name: "Очередько Владислав", team: "АКД", role: "Нападающий", val: 4 },
+                            { pos: 10, name: "Кракашов Глеб", team: "FC Soroka", role: "Полузащитник", val: 4 }
+                        ]
+                    }
+                }
+            }
+        };
 
-        // ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК EVO ВЫСШАЯ ЛИГА
+        let currentLeague = 'rolfl';
+        let currentTourIdx = leaguesData.rolfl.defaultTour;
+        let currentStatType = 'ga';
+
+        function switchChampionship(leagueId, btn) {
+            currentLeague = leagueId;
+            currentTourIdx = leaguesData[leagueId].defaultTour;
+            document.querySelectorAll('.league-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderStandings();
+            renderTour();
+            showLeagueStats(currentStatType);
+        }
+
         function switchEvoTab(tabId, btn) {
             document.querySelectorAll('.evo-tab').forEach(b => b.classList.remove('active'));
             document.querySelectorAll('.evo-panel').forEach(p => p.classList.remove('active'));
@@ -244,165 +516,37 @@
             document.getElementById('evo-' + tabId).classList.add('active');
         }
 
-        // 1. ТУРНИРНАЯ ТАБЛИЦА
-        const standingsData = [
-            { position: 1, name: "FC Soroka", games: 7, wins: 5, draws: 1, losses: 1, goals_diff: "16", points: 16 },
-            { position: 2, name: "АКД", games: 7, wins: 5, draws: 0, losses: 2, goals_diff: "2", points: 15 },
-            { position: 3, name: "The Smash", games: 7, wins: 4, draws: 0, losses: 3, goals_diff: "6", points: 12 },
-            { position: 4, name: "ZaDrots", games: 7, wins: 3, draws: 1, losses: 3, goals_diff: "4", points: 10 },
-            { position: 5, name: "ФК Рассвет", games: 7, wins: 3, draws: 1, losses: 3, goals_diff: "-4", points: 10 },
-            { position: 6, name: "ФК Батайск", games: 7, wins: 3, draws: 1, losses: 3, goals_diff: "-2", points: 10 },
-            { position: 7, name: "Факел", games: 7, wins: 2, draws: 0, losses: 5, goals_diff: "-5", points: 6 },
-            { position: 8, name: "Виртуоз", games: 7, wins: 1, draws: 0, losses: 6, goals_diff: "-17", points: 3 }
-        ];
-        const table = document.getElementById('standings-table');
-        standingsData.forEach(team => {
-            const isFakel = team.name === 'Факел' ? 'class="fakel-row"' : '';
-            table.innerHTML += `<tr ${isFakel}>
-                <td>${team.position}</td>
-                <td class="team-cell">${team.name}</td>
-                <td>${team.games}</td>
-                <td>${team.wins}</td>
-                <td>${team.draws}</td>
-                <td>${team.losses}</td>
-                <td>${team.goals_diff}</td>
-                <td><strong>${team.points}</strong></td>
+        function renderStandings() {
+            const table = document.getElementById('standings-table');
+            let html = `<tr>
+                <th style="width: 45px;">#</th>
+                <th class="team-cell">Команда</th>
+                <th title="Игры">И</th>
+                <th title="Победы">В</th>
+                <th title="Ничьи">Н</th>
+                <th title="Поражения">П</th>
+                <th title="Разница голов">РГ</th>
+                <th title="Очки">Очки</th>
             </tr>`;
-        });
+            leaguesData[currentLeague].standings.forEach(team => {
+                const isFakel = team.name === 'Факел' ? 'class="fakel-row"' : '';
+                html += `<tr ${isFakel}>
+                    <td>${team.position}</td>
+                    <td class="team-cell">${team.name}</td>
+                    <td>${team.games}</td>
+                    <td>${team.wins}</td>
+                    <td>${team.draws}</td>
+                    <td>${team.losses}</td>
+                    <td>${team.goals_diff}</td>
+                    <td><strong>${team.points}</strong></td>
+                </tr>`;
+            });
+            table.innerHTML = html;
+        }
 
-        // 2. МАТЧИ ЧЕМПИОНАТА (1–14 ТУРЫ С РЕЗУЛЬТАТАМИ)
-        const championshipTours = [
-            {
-                tour: "1-й тур", date: "05–06 сентября 2026",
-                matches: [
-                    { title: "FC Soroka — Виртуоз", score: "6 : 3" },
-                    { title: "The Smash — ZaDrots", score: "4 : 5" },
-                    { title: "ФК Батайск — Факел", score: "3 : 2", fakel: true },
-                    { title: "АКД — ФК Рассвет", score: "7 : 5" }
-                ]
-            },
-            {
-                tour: "2-й тур", date: "12–13 сентября 2026",
-                matches: [
-                    { title: "ФК Рассвет — FC Soroka", score: "10 : 10" },
-                    { title: "Факел — АКД", score: "8 : 4", fakel: true },
-                    { title: "ФК Батайск — The Smash", score: "2 : 9" },
-                    { title: "Виртуоз — ZaDrots", score: "4 : 2" }
-                ]
-            },
-            {
-                tour: "3-й тур", date: "19–20 сентября 2026",
-                matches: [
-                    { title: "FC Soroka — Факел", score: "5 : 0 (ТП)", fakel: true },
-                    { title: "ZaDrots — ФК Рассвет", score: "9 : 3" },
-                    { title: "The Smash — Виртуоз", score: "2 : 0" },
-                    { title: "АКД — ФК Батайск", score: "5 : 4" }
-                ]
-            },
-            {
-                tour: "4-й тур", date: "26–27 сентября 2026",
-                matches: [
-                    { title: "ФК Рассвет — Виртуоз", score: "3 : 1" },
-                    { title: "АКД — The Smash", score: "3 : 2" },
-                    { title: "Факел — ZaDrots", score: "1 : 3", fakel: true },
-                    { title: "ФК Батайск — FC Soroka", score: "4 : 3" }
-                ]
-            },
-            {
-                tour: "5-й тур", date: "03–04 октября 2026",
-                matches: [
-                    { title: "Виртуоз — Факел", score: "5 : 7", fakel: true },
-                    { title: "ZaDrots — ФК Батайск", score: "2 : 2" },
-                    { title: "FC Soroka — АКД", score: "5 : 0 (ТП)" },
-                    { title: "The Smash — ФК Рассвет", score: "5 : 4" }
-                ]
-            },
-            {
-                tour: "6-й тур", date: "10–11 октября 2026",
-                matches: [
-                    { title: "FC Soroka — The Smash", score: "4 : 1" },
-                    { title: "ФК Батайск — Виртуоз", score: "5 : 0 (ТП)" },
-                    { title: "АКД — ZaDrots", score: "4 : 2" },
-                    { title: "Факел — ФК Рассвет", score: "3 : 5", fakel: true }
-                ]
-            },
-            {
-                tour: "7-й тур", date: "17–18 октября 2026",
-                matches: [
-                    { title: "Виртуоз — АКД", score: "0 : 5 (ТП)" },
-                    { title: "ZaDrots — FC Soroka", score: "2 : 3" },
-                    { title: "The Smash — Факел", score: "5 : 4", fakel: true },
-                    { title: "ФК Рассвет — ФК Батайск", score: "5 : 4" }
-                ]
-            },
-            {
-                tour: "8-й тур", date: "13 марта 2027",
-                matches: [
-                    { title: "ZaDrots — The Smash", score: "– : –" },
-                    { title: "Факел — ФК Батайск", score: "– : –", fakel: true },
-                    { title: "ФК Рассвет — АКД", score: "– : –" },
-                    { title: "Виртуоз — FC Soroka", score: "– : –" }
-                ]
-            },
-            {
-                tour: "9-й тур", date: "20 марта 2027",
-                matches: [
-                    { title: "The Smash — ФК Батайск", score: "– : –" },
-                    { title: "АКД — Факел", score: "– : –", fakel: true },
-                    { title: "FC Soroka — ФК Рассвет", score: "– : –" },
-                    { title: "ZaDrots — Виртуоз", score: "– : –" }
-                ]
-            },
-            {
-                tour: "10-й тур", date: "27 марта 2027",
-                matches: [
-                    { title: "Виртуоз — The Smash", score: "– : –" },
-                    { title: "ФК Батайск — АКД", score: "– : –" },
-                    { title: "Факел — FC Soroka", score: "– : –", fakel: true },
-                    { title: "ФК Рассвет — ZaDrots", score: "– : –" }
-                ]
-            },
-            {
-                tour: "11-й тур", date: "03 апреля 2027",
-                matches: [
-                    { title: "The Smash — АКД", score: "– : –" },
-                    { title: "FC Soroka — ФК Батайск", score: "– : –" },
-                    { title: "ZaDrots — Факел", score: "– : –", fakel: true },
-                    { title: "Виртуоз — ФК Рассвет", score: "– : –" }
-                ]
-            },
-            {
-                tour: "12-й тур", date: "10 апреля 2027",
-                matches: [
-                    { title: "ФК Рассвет — The Smash", score: "– : –" },
-                    { title: "АКД — FC Soroka", score: "– : –" },
-                    { title: "ФК Батайск — ZaDrots", score: "– : –" },
-                    { title: "Факел — Виртуоз", score: "– : –", fakel: true }
-                ]
-            },
-            {
-                tour: "13-й тур", date: "17 апреля 2027",
-                matches: [
-                    { title: "The Smash — FC Soroka", score: "– : –" },
-                    { title: "ZaDrots — АКД", score: "– : –" },
-                    { title: "Виртуоз — ФК Батайск", score: "– : –" },
-                    { title: "ФК Рассвет — Факел", score: "– : –", fakel: true }
-                ]
-            },
-            {
-                tour: "14-й тур", date: "24 апреля 2027",
-                matches: [
-                    { title: "Факел — The Smash", score: "– : –", fakel: true },
-                    { title: "FC Soroka — ZaDrots", score: "– : –" },
-                    { title: "АКД — Виртуоз", score: "– : –" },
-                    { title: "ФК Батайск — ФК Рассвет", score: "– : –" }
-                ]
-            }
-        ];
-
-        let currentTourIdx = 6;
         function renderTour() {
-            const t = championshipTours[currentTourIdx];
+            const tours = leaguesData[currentLeague].tours;
+            const t = tours[currentTourIdx];
             document.getElementById('tour-name').textContent = t.tour;
             document.getElementById('tour-date').textContent = t.date;
             document.getElementById('tour-matches-list').innerHTML = t.matches.map(m => `
@@ -412,67 +556,19 @@
                 </div>
             `).join('');
         }
+
         function changeTour(dir) {
-            currentTourIdx = (currentTourIdx + dir + championshipTours.length) % championshipTours.length;
+            const tours = leaguesData[currentLeague].tours;
+            currentTourIdx = (currentTourIdx + dir + tours.length) % tours.length;
             renderTour();
         }
-        renderTour();
-
-        // 3. СТАТИСТИКА ЛИГИ
-        const leagueStats = {
-            goals: {
-                label: "Голы",
-                rows: [
-                    { pos: 1, name: "Очередько Владислав", team: "АКД", role: "Нападающий", val: 12 },
-                    { pos: 2, name: "Тимонин Валерий", team: "Факел", role: "Нападающий", val: 11, fakel: true },
-                    { pos: 3, name: "Тепляков Даниил", team: "The Smash", role: "Универсал", val: 8 },
-                    { pos: 4, name: "Конюх Владислав", team: "The Smash", role: "Нападающий", val: 8 },
-                    { pos: 5, name: "Карпов Сергей", team: "ФК Рассвет", role: "Универсал", val: 7 },
-                    { pos: 6, name: "Самсонов Артём", team: "ФК Рассвет", role: "Полузащитник", val: 6 },
-                    { pos: 7, name: "Гончаренко Сергей", team: "Факел", role: "Нападающий", val: 6, fakel: true },
-                    { pos: 8, name: "Востродымов Артем", team: "FC Soroka", role: "Нападающий", val: 6 },
-                    { pos: 9, name: "Самойлов Денис", team: "ФК Рассвет", role: "Нападающий", val: 5 },
-                    { pos: 10, name: "Гавель Дмитрий", team: "ФК Батайск", role: "Нападающий", val: 4 }
-                ]
-            },
-            assists: {
-                label: "Пасы",
-                rows: [
-                    { pos: 1, name: "Болдин Роман", team: "ZaDrots", role: "Нападающий", val: 6 },
-                    { pos: 2, name: "Петров Игнат", team: "ФК Батайск", role: "Защитник", val: 5 },
-                    { pos: 3, name: "Кузнецов Владимир", team: "ФК Рассвет", role: "Защитник", val: 5 },
-                    { pos: 4, name: "Сушков Данила", team: "АКД", role: "Полузащитник", val: 5 },
-                    { pos: 5, name: "Кислов Андрей", team: "ФК Рассвет", role: "Полузащитник", val: 5 },
-                    { pos: 6, name: "Мавков Арсений", team: "FC Soroka", role: "Полузащитник", val: 5 },
-                    { pos: 7, name: "Самсонов Артём", team: "ФК Рассвет", role: "Полузащитник", val: 4 },
-                    { pos: 8, name: "Тепляков Даниил", team: "The Smash", role: "Универсал", val: 4 },
-                    { pos: 9, name: "Очередько Владислав", team: "АКД", role: "Нападающий", val: 4 },
-                    { pos: 10, name: "Кракашов Глеб", team: "FC Soroka", role: "Полузащитник", val: 4 }
-                ]
-            },
-            ga: {
-                label: "Г+П",
-                rows: [
-                    { pos: 1, name: "Очередько Владислав", team: "АКД", role: "Нападающий", val: 16 },
-                    { pos: 2, name: "Тимонин Валерий", team: "Факел", role: "Нападающий", val: 14, fakel: true },
-                    { pos: 3, name: "Тепляков Даниил", team: "The Smash", role: "Универсал", val: 12 },
-                    { pos: 4, name: "Конюх Владислав", team: "The Smash", role: "Нападающий", val: 11 },
-                    { pos: 5, name: "Самсонов Артём", team: "ФК Рассвет", role: "Полузащитник", val: 10 },
-                    { pos: 6, name: "Карпов Сергей", team: "ФК Рассвет", role: "Универсал", val: 9 },
-                    { pos: 7, name: "Болдин Роман", team: "ZaDrots", role: "Нападающий", val: 9 },
-                    { pos: 8, name: "Кислов Андрей", team: "ФК Рассвет", role: "Полузащитник", val: 9 },
-                    { pos: 9, name: "Гончаренко Сергей", team: "Факел", role: "Нападающий", val: 9, fakel: true },
-                    { pos: 10, name: "Петров Игнат", team: "ФК Батайск", role: "Защитник", val: 8 }
-                ]
-            }
-        };
 
         function showLeagueStats(type, btn) {
-            if (btn) {
-                document.querySelectorAll('#evo-stats .stat-tab').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-            }
-            const data = leagueStats[type];
+            currentStatType = type;
+            document.querySelectorAll('#evo-stats .stat-tab').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-stat') === type);
+            });
+            const data = leaguesData[currentLeague].stats[type];
             const stTable = document.getElementById('league-stats-table');
             let html = `<tr>
                 <th style="width: 45px;">#</th>
@@ -481,19 +577,26 @@
                 <th style="text-align:left;">Амплуа</th>
                 <th style="width: 90px;">${data.label}</th>
             </tr>`;
-            data.rows.forEach(r => {
-                const cls = r.fakel ? 'class="fakel-row"' : '';
-                html += `<tr ${cls}>
-                    <td>${r.pos}</td>
-                    <td class="team-cell">${r.name}</td>
-                    <td style="text-align:left; font-weight: 700;">${r.team}</td>
-                    <td style="text-align:left; color: var(--text-muted);">${r.role}</td>
-                    <td><span class="stat-badge">${r.val}</span></td>
-                </tr>`;
-            });
+            if (!data.rows.length) {
+                html += `<tr><td colspan="5" style="padding: 28px; color: var(--text-muted);">Статистика обновляется...</td></tr>`;
+            } else {
+                data.rows.forEach(r => {
+                    const cls = r.fakel ? 'class="fakel-row"' : '';
+                    html += `<tr ${cls}>
+                        <td>${r.pos}</td>
+                        <td class="team-cell">${r.name}</td>
+                        <td style="text-align:left; font-weight: 700;">${r.team}</td>
+                        <td style="text-align:left; color: var(--text-muted);">${r.role}</td>
+                        <td><span class="stat-badge">${r.val}</span></td>
+                    </tr>`;
+                });
+            }
             stTable.innerHTML = html;
         }
-        showLeagueStats('goals');
+
+        renderStandings();
+        renderTour();
+        showLeagueStats('ga');
 
         // НОВОСТИ ИЗ ВК И CMS
         let allPosts = [];
